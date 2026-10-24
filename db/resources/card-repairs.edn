@@ -204,8 +204,8 @@
          (assoc card :card/name "Symphony No. 1 <Polyphony>"))}
  "BT1-110"
  {"ko" (fn [{:card/keys [language number]
-            {:image/keys [source]} :card/image
-            :as card}]
+             {:image/keys [source]} :card/image
+             :as card}]
          (cond-> card
            (= source (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/488/001/041bb4f6ddaf7187fd54b44b9aaa7924.png"))
            (assoc :card/id (format "card/%s_%s_P%d"
@@ -3095,6 +3095,15 @@
   "ko" (fn [card]
          (assoc card
                 :card/type "돌연변이형"))}
+ "BT11-069"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id "color/BT11-069_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id "color/BT11-069_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT11-071"
  {"en" (fn [card]
          (update card :card/effect
@@ -4041,6 +4050,11 @@
                  (fn [s]
                    (-> s
                        (string/replace (re-pattern "\\s.DigiXros.*") "")))))}
+ "BT15-096"
+ {"en" (fn [card]
+         (-> card
+             (dissoc :card/play-cost)
+             (assoc :card/category :option)))}
  "BT15-101"
  {"en" (fn [card]
          (update card
@@ -4092,7 +4106,7 @@
            (= parallel-id 2)
            (assoc :card/block-icon 3)))
   "ko" (fn [{{:image/keys [source]} :card/image
-             :as card}]
+            :as card}]
          (cond-> card
            (= source
               (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/234/042/c9f5f6813b5da2e8184fe6d886d026e4.png"))
@@ -4103,8 +4117,8 @@
                 (= parallel-id 1)
                 (assoc :card/block-icon 3)))
   "ko" (fn [{:card/keys [parallel-id]
-             {:image/keys [source]} :card/image
-             :as card}]
+            {:image/keys [source]} :card/image
+            :as card}]
          (cond-> card
            (or (= parallel-id 0)
                (= source
@@ -4518,7 +4532,14 @@
  "BT18-081"
  {"ko" (fn [card]
          (-> card
-             (assoc :card/level 5)
+             (assoc :card/level 5
+                    :card/color
+                    [{:color/id    "color/BT18-081_index0"
+                      :color/index 0
+                      :color/color :purple}
+                     {:color/id    "color/BT18-081_index1"
+                      :color/index 1
+                      :color/color :yellow}])
              (update :card/effect
                      (fn [s]
                        (cond->> s
@@ -4988,6 +5009,16 @@
  "BT21-029"
  {"en" (fn [card]
          (assoc card :card/play-cost 12))}
+ "BT21-032"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-032_index0"
+                  :color/index 0
+                  :color/color :blue}
+                 {:color/id    "color/BT21-032_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT21-060"
  {"ja" (fn [card]
          (assoc card
@@ -5259,6 +5290,36 @@
                         (cond->> s
                           (not (string/starts-with? s "【进化】"))
                           (str "【进化】拥有“TS”特征的Lv.4:费用3\n\n")))))}
+ "BT26-097"
+ {"en" (fn [card]
+         (-> card
+             (assoc :card/category :option)
+             (dissoc :card/play-cost)))}
+ "BT26-098"
+ {"en" (fn [card]
+         (-> card
+             (assoc :card/category :option)
+             (dissoc :card/play-cost)))}
+ "BT26-099"
+ {"en" (fn [card]
+         (-> card
+             (assoc :card/category :option)
+             (dissoc :card/play-cost)))}
+ "BT26-100"
+ {"en" (fn [card]
+         (-> card
+             (assoc :card/category :option)
+             (dissoc :card/play-cost)))}
+ "BT26-101"
+ {"en" (fn [card]
+         (-> card
+             (assoc :card/category :option)
+             (dissoc :card/play-cost)))}
+ "BT26-102"
+ {"en" (fn [card]
+         (-> card
+             (assoc :card/category :option)
+             (dissoc :card/play-cost)))}
  "EX1-005"
  {"zh-Hans" (fn [card]
               (update card :card/effect
@@ -5757,6 +5818,9 @@
                    (some-> s
                            (string/replace "【進化】『名称に「メガログラウモン」を含むLv.5』から3"
                                            "")))))}
+ "EX4-019"
+ {"en" (fn [card]
+         (assoc card :card/category :digimon))}
  "EX4-020"
  {"zh-Hans" (fn [card]
               (update card :card/effect
@@ -8620,7 +8684,9 @@
                (assoc :card/security-effect
                       "【시큐리티】DP 11000 이하의 상대의 디지몬 1마리를 소멸시킨다. 그 후, 이 카드를 패에 추가한다."))))}
  "P-156"
- {"ko" (fn [card]
+ {"en" (fn [card]
+         (dissoc card :card/digivolution-requirements))
+  "ko" (fn [card]
          (assoc card
                 :card/effect
                 "자신의 테이머가 있는 동안, 이 카드는 색 조건을 무시할 수 있다. 【메인】테이머 1명을 선택한다. 자신의 패/트래시에서 선택한 테이머와 같은 색의 등장 코스트 3 이하의 디지몬 카드 1장을 코스트를 지불하지 않고 등장시킬 수 있다."

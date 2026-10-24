@@ -517,6 +517,30 @@
            #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=48269",
            :genre "확장팩",
            :date #inst "2026-06-26T00:00:00.000-00:00"}
+ #:release{:name "SINISTER ORDER【EXK-10】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/52207",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/207/052/4f5f18388097104120fdc0c4388f7098.jpg",
+           :language "ko",
+           :id "release_ko_52207",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=51575",
+           :genre "확장팩",
+           :date #inst "2026-08-26T00:00:00.000-00:00"}
+ #:release{:name "CYBER EDEN [BTK-22]",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/49323",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/323/049/5819b1bf6942e6b32cf7d8bf0fbcc9d4.jpg",
+           :language "ko",
+           :id "release_ko_49323",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=49006",
+           :genre "확장팩",
+           :date #inst "2026-07-16T00:00:00.000-00:00"}
  #:release{:name "디지몬 카드 게임 오피셜 카드 슬리브 2025 Ver.1.0",
            :product-uri
            #uri "https://digimoncard.co.kr/products/40424",
@@ -566,4 +590,14 @@
            :id "release_ko_47729",
            :card-image-language "ko",
            :genre "구축완료 덱",
-           :date #inst "2026-05-29T00:00:00.000-00:00"})
+           :date #inst "2026-05-29T00:00:00.000-00:00"}
+ #:release{:name "HACKERS' SLUMBER【BT-23】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/52283",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/283/052/d4debfc45bda880e8f4f9994f0762f08.jpg",
+           :language "ko",
+           :id "release_ko_52283",
+           :card-image-language "ko",
+           :genre "확장팩",
+           :date #inst "2026-09-18T00:00:00.000-00:00"})

@@ -257,11 +257,15 @@ fn colors_within_image(image: &BoxedRef<'_, Mat>) -> Vec<String> {
             result.push(non_text_colors.first().unwrap().to_owned().clone())
         } else {
             detected.sort_by(|(_, a), (_, b)| b.partial_cmp(a).unwrap());
-            result.push(detected.first().unwrap().0.to_string());
+            if let Some((color, _)) = detected.first() {
+                result.push((*color).to_string());
+            }
         }
     } else {
         detected.sort_by(|(_, a), (_, b)| b.partial_cmp(a).unwrap());
-        result.push(detected.first().unwrap().0.to_string());
+        if let Some((color, _)) = detected.first() {
+            result.push((*color).to_string());
+        }
     }
     result
 }
