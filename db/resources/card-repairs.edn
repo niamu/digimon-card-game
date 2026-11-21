@@ -4041,6 +4041,13 @@
                  (fn [s]
                    (-> s
                        (string/replace (re-pattern "\\s.DigiXros.*") "")))))}
+ "BT15-096"
+ {"en" (fn [{:card/keys [parallel-id category] :as card}]
+         (cond-> card
+           (and (= parallel-id 1)
+                (= category :digimon))
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option))))}
  "BT15-101"
  {"en" (fn [card]
          (update card
@@ -4825,7 +4832,9 @@
                 (or (= source
                        (java.net.URI. "https://source.windoent.com/dtcg/Picture/1773373274802BT20-060_AD01.png"))
                     (= source
-                       (java.net.URI. "https://source.windoent.com/dtcg/Picture/1773373274802BT20-060_AD01GP.png")))
+                       (java.net.URI. "https://source.windoent.com/dtcg/Picture/1773373274802BT20-060_AD01GP.png"))
+                    (= source
+                       (java.net.URI. "https://source.windoent.com/dtcg/Picture/1788154864457BT20-060_LM08.png")))
                 (assoc :card/block-icon 5)))
   "ko" (fn [card]
          (assoc card
@@ -5003,6 +5012,12 @@
                         (-> s
                             (string/replace "【≪数码合体-2≫1张记述有《保存》的数码宝贝卡牌】"
                                             "≪数码合体-2≫1张记述有《保存》的数码宝贝卡牌")))))}
+ "BT21-071"
+ {"zh-Hans" (fn [{:card/keys [inherited-effect] :as card}]
+              (cond-> card
+                (nil? inherited-effect)
+                (assoc :card/inherited-effect
+                       "〈链接〉特征“应用兽”:费用2（从手牌/战斗区中,将此卡牌以横向状态插入战斗区中指定的数码宝贝中）\nDP+3000\n\n【链接时】《抽2张卡》,并丢弃我方的2张手牌。")))}
  "BT21-081"
  {"en" (fn [card]
          (-> card
@@ -5259,6 +5274,221 @@
                         (cond->> s
                           (not (string/starts-with? s "【进化】"))
                           (str "【进化】拥有“TS”特征的Lv.4:费用3\n\n")))))}
+ "BT26-019"
+ {"zh-Hans" (fn [{:card/keys [inherited-effect] :as card}]
+              (cond-> card
+                (nil? inherited-effect)
+                (assoc :card/inherited-effect
+                       "〈链接〉特征“应用兽”:费用3（从手牌/战斗区中,将此卡牌以横向状态插入战斗区中指定的数码宝贝中）\nDP+3000\n\n【链接时】直到对方的回合结束为止,对方的1只数码宝贝/驯兽师无法转换为休息状态。")))}
+ "BT26-031"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-032"
+ {"en" (fn [{:card/keys [form] :as card}]
+         (cond-> card
+           (nil? form)
+           (assoc :card/form "Mega"
+                  :card/attribute "Data"
+                  :card/type "Shaman/Olympos XII/Iliad/TS")
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-033"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-050"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-056"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-057"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-075"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-080"
+ {"en" (fn [card]
+         (cond-> card
+           (= (get-in card [:card/dual :card/category]) :tamer)
+           (assoc-in [:card/dual :card/category] :option)))
+  "zh-Hans" (fn [card]
+              (update-in card [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (and s (not (string/includes? s "【技艺进化】")))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-085"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/form)
+                  (update :card/effect
+                          (fn [s]
+                            (some-> s
+                                    (string/replace (re-pattern "卡牌】$") "卡牌"))))))}
+ "BT26-097"
+ {"en" (fn [{:card/keys [category play-cost] :as card}]
+         (cond-> card
+           (= category :tamer)
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option
+                      :card/use-cost play-cost))))}
+ "BT26-098"
+ {"en" (fn [{:card/keys [category play-cost] :as card}]
+         (cond-> card
+           (= category :tamer)
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option
+                      :card/use-cost play-cost))))}
+ "BT26-099"
+ {"en" (fn [{:card/keys [category play-cost] :as card}]
+         (cond-> card
+           (= category :tamer)
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option
+                      :card/use-cost play-cost))))}
+ "BT26-100"
+ {"en" (fn [{:card/keys [category play-cost] :as card}]
+         (cond-> card
+           (= category :tamer)
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option
+                      :card/use-cost play-cost))))}
+ "BT26-101"
+ {"en" (fn [{:card/keys [category play-cost] :as card}]
+         (cond-> card
+           (= category :tamer)
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option
+                      :card/use-cost play-cost))))}
+ "BT26-102"
+ {"en" (fn [{:card/keys [category play-cost] :as card}]
+         (cond-> card
+           (= category :tamer)
+           (-> (dissoc :card/play-cost)
+               (assoc :card/category :option
+                      :card/use-cost play-cost))))}
+ "BT26-104"
+ {"en" (fn [{:card/keys [security-effect] :as card}]
+         (cond-> card
+           (nil? security-effect)
+           (-> (dissoc :card/inherited-effect)
+               (assoc :card/security-effect
+                      "[Security] Play this card without paying the cost."))))}
+ "BT27-020"
+ {"ja" (fn [card]
+         (update card :card/effect
+                 (fn [s]
+                   (cond-> s
+                     (not (string/includes? s "〈ルール〉"))
+                     (str "\n〈ルール〉特徴:タイプ「水棲型」を持つ。")))))}
+ "BT27-033"
+ {"zh-Hans" (fn [card]
+              (update card :card/effect
+                      (fn [s]
+                        (cond-> s
+                          (not (string/includes? s "【组装"))
+                          (str "\n\n【组装-5】拥有“冰雪型”特征,且Lv.5×Lv.4×Lv.3】")))))}
+ "BT27-070"
+ {"zh-Hans" (fn [card]
+              (cond-> card
+                (and (:card/dual card)
+                     (nil? (get-in card [:card/dual :card/use-cost])))
+                (assoc-in [:card/dual :card/use-cost] 5)))}
+ "BT27-085"
+ {"en" (fn [{:card/keys [dual] :as card}]
+         (cond-> card
+           (nil? dual)
+           (assoc :card/dual
+                  {:card/name "Mourning Dance"
+                   :card/category :option
+                   :card/use-cost 6
+                   :card/color [{:color/id "color/BT27-085_index0/dual"
+                                 :color/index 0
+                                 :color/color :purple}]
+                   :card/effect "＜Use Req. ([DATA SQUAD] trait)＞ (Specified conditions meet color requirements.)\n[Main] Your opponent trashes any 1 card from their hand or security stack. Then, delete 1 of their Digimon with a level as high as the number of cards in their hand or higher.\n[Arts Digivolve] (Instead of trashing after use, your cards may digivolve into this card without paying the cost.)"})))
+  "zh-Hans" (fn [card]
+              (cond-> card
+                (and (:card/dual card)
+                     (nil? (get-in card [:card/dual :card/use-cost])))
+                (assoc-in [:card/dual :card/use-cost] 6)))}
+ "BT27-103"
+ {"en" (fn [{:card/keys [effect] :as card}]
+         (cond-> card
+           (string/includes? effect "＜Raid＞")
+           (-> (assoc :card/effect
+                      "[DNA Digivolve] [Alphamon] + [Ouryumon]: Cost 0\n＜Piercing＞ ＜Security A. +1＞ ＜Blocker＞ ＜Partition ([Alphamon] & [Ouryumon])＞\n[When Digivolving] [When Attacking] [Once Per Turn] You may delete 1 of your opponent's Digimon. Then, if DNA digivolving, ＜Recovery +2＞.\n[All Turns] During attacks, your opponent's effects don't affect this Digimon.")
+               (assoc-in [:card/dual :card/effect]
+                         "[Main] Delete 1 of your opponent's Digimon. Then, 2 of your Digimon may DNA digivolve into this card.\n[Arts Digivolve] (Instead of trashing after use, your cards may digivolve into this card without paying the cost.)"))))}
+ "BT27-104"
+ {"en" (fn [card]
+         (update card :card/effect
+                 (fn [s]
+                   (-> s
+                       (string/replace " ⟨Rule⟩ Name: Also treated as [King Drasil_7D6]." "")
+                       (string/replace "Option card from under this Tamer"
+                                       "Option card from your hand or under this Tamer")))))}
+ "BT27-TOKEN"
+ {"ja" (fn [card]
+         (-> card
+             (assoc :card/category :digimon)
+             (dissoc :card/rarity)))
+  "en" (fn [card]
+         (dissoc card :card/rarity))}
  "EX1-005"
  {"zh-Hans" (fn [card]
               (update card :card/effect
@@ -5757,6 +5987,11 @@
                    (some-> s
                            (string/replace "【進化】『名称に「メガログラウモン」を含むLv.5』から3"
                                            "")))))}
+ "EX4-019"
+ {"en" (fn [{:card/keys [category] :as card}]
+         (cond-> card
+           (nil? category)
+           (assoc :card/category :digimon)))}
  "EX4-020"
  {"zh-Hans" (fn [card]
               (update card :card/effect
@@ -6849,6 +7084,15 @@
  "LM-045"
  {"en" (fn [card]
          (dissoc card :card/form))}
+ "LM-066"
+ {"en" (fn [card]
+         (assoc card :card/block-icon 6))}
+ "LM-067"
+ {"en" (fn [card]
+         (assoc card :card/block-icon 6))}
+ "LM-068"
+ {"en" (fn [card]
+         (assoc card :card/block-icon 6))}
  "RB1-001"
  {"en" (fn [card]
          (assoc card :card/category :digi-egg))}
@@ -7268,8 +7512,10 @@
            (assoc :card/security-effect
                   "【セキュリティ】最もLv.が驚い箱手のデジモン1体を消滅させる。")))}
  "ST15-02"
- {"en" (fn [card]
-         (assoc card :card/rarity "R"))}
+ {"en" (fn [{:card/keys [parallel-id] :as card}]
+         (cond-> (assoc card :card/rarity "R")
+           (= parallel-id 1)
+           (assoc :card/block-icon 3)))}
  "ST15-08"
  {"en" (fn [card]
          (dissoc card :card/security-effect))}
@@ -7726,6 +7972,116 @@
  "ST24-07"
  {"zh-Hans" (fn [card]
               (dissoc card :card/play-cost))}
+ "BD01-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 2)
+                (assoc :card/level 3)))}
+ "BD01-03"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 3)
+                (assoc :card/level 4)))}
+ "BD01-05"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 4)
+                (assoc :card/level 5)))}
+ "BD02-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 2)
+                (assoc :card/level 3)))}
+ "BD02-03"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 3)
+                (assoc :card/level 4)))}
+ "BD02-04"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 4)
+                (assoc :card/level 5)))}
+ "ED01-01"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 5)
+                (assoc :card/level 6)))}
+ "ED01-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 5)
+                (assoc :card/level 6)))}
+ "SD01-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 2)
+                (assoc :card/level 3)))}
+ "SD01-03"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 3)
+                (assoc :card/level 4)))}
+ "SD01-04"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 4)
+                (assoc :card/level 5)))}
+ "SD02-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 2)
+                (assoc :card/level 3)))}
+ "SD02-03"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 3)
+                (assoc :card/level 4)))}
+ "SD02-04"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 4)
+                (assoc :card/level 5)))}
+ "ST25-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 2)
+                (assoc :card/level 3)))}
+ "ST25-03"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 3)
+                (assoc :card/level 4)))}
+ "ST25-04"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 4)
+                (assoc :card/level 5)))}
+ "ST25-05"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 5)
+                (assoc :card/level 6)))}
+ "ST26-02"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 2)
+                (assoc :card/level 3)))}
+ "ST26-03"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 3)
+                (assoc :card/level 4)))}
+ "ST26-04"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 4)
+                (assoc :card/level 5)))}
+ "ST26-05"
+ {"zh-Hans" (fn [{:card/keys [level] :as card}]
+              (cond-> card
+                (= level 5)
+                (assoc :card/level 6)))}
  "P-003"
  {"en" (fn [{:card/keys [parallel-id] :as card}]
          (cond-> card
@@ -8620,7 +8976,11 @@
                (assoc :card/security-effect
                       "【시큐리티】DP 11000 이하의 상대의 디지몬 1마리를 소멸시킨다. 그 후, 이 카드를 패에 추가한다."))))}
  "P-156"
- {"ko" (fn [card]
+ {"en" (fn [{:card/keys [category] :as card}]
+         (cond-> card
+           (= category :option)
+           (dissoc :card/digivolution-requirements)))
+  "ko" (fn [card]
          (assoc card
                 :card/effect
                 "자신의 테이머가 있는 동안, 이 카드는 색 조건을 무시할 수 있다. 【메인】테이머 1명을 선택한다. 자신의 패/트래시에서 선택한 테이머와 같은 색의 등장 코스트 3 이하의 디지몬 카드 1장을 코스트를 지불하지 않고 등장시킬 수 있다."
@@ -8927,6 +9287,22 @@
  "P-217"
  {"en" (fn [card]
          (assoc card :card/type "App Driver/Appmon"))}
+ "P-239"
+ {"en" (fn [card]
+         (assoc card :card/block-icon 6))
+  "zh-Hans" (fn [card]
+              (assoc card :card/block-icon 6))}
+ "P-240"
+ {"en" (fn [card]
+         (assoc card :card/block-icon 6))
+  "zh-Hans" (fn [card]
+              (assoc card :card/block-icon 6))}
+ "P-248"
+ {"en" (fn [{:card/keys [effect] :as card}]
+         (cond-> card
+           (not (string/includes? effect "[Start of Your Main Phase]"))
+           (assoc :card/effect
+                  "[Digivolve] [DemiVeemon]: Cost 0\n[Start of Your Main Phase] By trashing 1 card with [Veedramon] in its text or the [Armor Form] or [Free] trait from your hand, ＜Draw 1＞ and gain 1 memory.")))}
  "TOKEN"
  {"en" (fn [card]
          (-> card

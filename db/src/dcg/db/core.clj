@@ -217,7 +217,10 @@
                                                         error
                                                         correction)))))
                            c
-                           c)
+                           ;; An error of "-" means the card had no such text, so there
+                           ;; is nothing to replace: it would otherwise rewrite every
+                           ;; field with a hyphen in it, card number and id included.
+                           (if (= errors ["-"]) {} c))
                           (assoc :card/errata errata-for-card)))
                     (seq card-limitations)
                     (assoc :card/limitations card-limitations)
@@ -276,7 +279,15 @@
                 (cond-> card
                   (or (string/starts-with? number "BT25-")
                       (string/starts-with? number "ST23-")
-                      (string/starts-with? number "ST24-"))
+                      (string/starts-with? number "ST24-")
+                      (string/starts-with? number "EX12-")
+                      (string/starts-with? number "BT26-")
+                      (string/starts-with? number "EX13-")
+                      (string/starts-with? number "BT27-")
+                      (string/starts-with? number "ST25-")
+                      (string/starts-with? number "ST26-")
+                      (string/starts-with? number "BD01-")
+                      (string/starts-with? number "BD02-"))
                   (assoc :card/block-icon 6))))
          (sort-by :card/id))))
 
