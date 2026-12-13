@@ -81,7 +81,8 @@
       "card/en_BT5-033_P1"}}]
   ["BT8-108"
    {3
-    #{"card/ja_BT8-108_P2"
+    #{"card/ko_BT8-108_P2"
+      "card/ja_BT8-108_P2"
       "card/ko_BT8-108_P1"
       "card/zh-Hans_BT8-108_P2"
       "card/en_BT8-108_P2"
@@ -145,8 +146,10 @@
   ["BT15-086"
    {3
     #{"card/ja_BT15-086_P0"
+      "card/zh-Hans_BT15-086_P2"
       "card/zh-Hans_BT15-086_P0"
       "card/en_BT15-086_P1"
+      "card/ko_BT15-086_P2"
       "card/en_BT15-086_P2"
       "card/ko_BT15-086_P0"
       "card/ja_BT15-086_P1"
@@ -195,6 +198,7 @@
       "card/en_P-205_P1"
       "card/zh-Hans_P-205_P0"
       "card/zh-Hans_P-205_P1"
+      "card/zh-Hans_P-205_P2"
       "card/ja_P-205_P0"
       "card/ja_P-205_P1"
       "card/en_P-205_P2"
@@ -220,6 +224,7 @@
       "card/ko_BT15-084_P0"
       "card/ja_BT15-084_P2"
       "card/ko_BT15-084_P1"
+      "card/ko_BT15-084_P2"
       "card/zh-Hans_BT15-084_P2"
       "card/en_BT15-084_P2"}}]
   ["BT15-080"
@@ -355,7 +360,8 @@
    {3
     #{"card/zh-Hans_BT7-033_P1"
       "card/ja_BT7-033_P1"
-      "card/en_BT7-033_P1"}}]
+      "card/en_BT7-033_P1"
+      "card/ko_BT7-033_P1"}}]
   ["BT1-019"
    {1
     #{"card/zh-Hans_BT1-019_P1"
@@ -401,6 +407,7 @@
   ["BT7-032"
    {3
     #{"card/ja_BT7-032_P1"
+      "card/ko_BT7-032_P1"
       "card/en_BT7-032_P1"
       "card/zh-Hans_BT7-032_P1"}}]
   ["BT17-082"
@@ -417,8 +424,10 @@
   ["BT15-087"
    {3
     #{"card/ja_BT15-087_P1"
+      "card/zh-Hans_BT15-087_P2"
       "card/ko_BT15-087_P1"
       "card/en_BT15-087_P0"
+      "card/ko_BT15-087_P2"
       "card/ja_BT15-087_P0"
       "card/zh-Hans_BT15-087_P1"
       "card/ko_BT15-087_P0"
@@ -455,6 +464,8 @@
       "card/en_BT16-086_P0"
       "card/zh-Hans_BT16-086_P0"
       "card/ja_BT16-086_P0"
+      "card/ko_BT16-086_P1"
+      "card/zh-Hans_BT16-086_P1"
       "card/ko_BT16-086_P0"}}]
   ["BT14-089"
    {3
@@ -469,6 +480,7 @@
       "card/ja_BT15-082_P2"
       "card/zh-Hans_BT15-082_P2"
       "card/zh-Hans_BT15-082_P1"
+      "card/ko_BT15-082_P2"
       "card/en_BT15-082_P1"
       "card/ko_BT15-082_P0"
       "card/ja_BT15-082_P0"
@@ -509,6 +521,7 @@
   ["BT14-086"
    {3
     #{"card/ko_BT14-086_P1"
+      "card/zh-Hans_BT14-086_P2"
       "card/en_BT14-086_P0"
       "card/en_BT14-086_P1"
       "card/ja_BT14-086_P0"
@@ -516,6 +529,7 @@
       "card/en_BT14-086_P2"
       "card/ja_BT14-086_P1"
       "card/zh-Hans_BT14-086_P0"
+      "card/ko_BT14-086_P2"
       "card/ko_BT14-086_P0"}}]
   ["BT14-084"
    {3
@@ -635,6 +649,7 @@
       "card/en_BT17-085_P2"
       "card/zh-Hans_BT17-085_P0"
       "card/zh-Hans_BT17-085_P1"
+      "card/ko_BT17-085_P2"
       "card/ja_BT17-085_P1"
       "card/ja_BT17-085_P2"
       "card/en_BT17-085_P1"
@@ -648,6 +663,7 @@
     #{"card/en_BT14-085_P2"
       "card/ja_BT14-085_P1"
       "card/ja_BT14-085_P2"
+      "card/ko_BT14-085_P2"
       "card/en_BT14-085_P1"
       "card/en_BT14-085_P0"
       "card/zh-Hans_BT14-085_P1"
@@ -765,6 +781,8 @@
       "card/ja_BT16-087_P0"
       "card/en_BT16-087_P2"
       "card/ko_BT16-087_P1"
+      "card/ko_BT16-087_P2"
+      "card/zh-Hans_BT16-087_P2"
       "card/en_BT16-087_P0"
       "card/ja_BT16-087_P1"
       "card/en_BT16-087_P1"

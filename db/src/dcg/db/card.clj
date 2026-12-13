@@ -18,7 +18,12 @@
 
 (defn- download-image!
   [{:image/keys [id path source] :as image}]
-  (let [filename (str "resources" path)]
+  (let [source (-> source
+                   str
+                   (string/replace "source.windoent.com"
+                                   "yugioh-1258002530.file.myqcloud.com")
+                   (URI.))
+        filename (str "resources" path)]
     (when-not (.exists (io/file filename))
       (case (.getScheme source)
         "file" (with-open [in (io/input-stream source)

@@ -541,6 +541,246 @@
            #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=49006",
            :genre "확장팩",
            :date #inst "2026-07-16T00:00:00.000-00:00"}
+ #:release{:name "금강계만다라 [STK-22]",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/53194",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/194/053/dacb4b6b417aca1d81e3971dc29f3153.png",
+           :language "ko",
+           :id "release_ko_53194",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=53222",
+           :genre "구축완료 덱",
+           :date #inst "2026-10-16T00:00:00.000-00:00"}
+ #:release{:name "HACKERS' SLUMBER【BT-23】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/52283",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/283/052/d4debfc45bda880e8f4f9994f0762f08.jpg",
+           :language "ko",
+           :id "release_ko_52283",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=52730",
+           :genre "확장팩",
+           :date #inst "2026-09-18T00:00:00.000-00:00"}
+ #:release{:name "PROTECTOR OF LIGHT",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/47729",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/729/047/7fd8fdd3976b7012e48886968ba8d240.png",
+           :language "ko",
+           :id "release_ko_47729",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=47895",
+           :genre "구축완료 덱",
+           :date #inst "2026-05-29T00:00:00.000-00:00"}
+ #:release{:name "TIME STRANGER【BTK-24】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/53198",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/198/053/fccd00c68a713e29b6911ed9be69e218.jpg",
+           :language "ko",
+           :id "release_ko_53198",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=55352",
+           :genre "확장팩",
+           :date #inst "2026-11-20T00:00:00.000-00:00"}
+ #:release{:name "금강계만다라【STK-22】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/53194",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/194/053/dacb4b6b417aca1d81e3971dc29f3153.png",
+           :language "ko",
+           :id "release_ko_53194",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=53222",
+           :genre "구축완료 덱",
+           :date #inst "2026-10-16T00:00:00.000-00:00"}
+ #:release{:name "HACKERS' SLUMBER【BTK-23】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/52283",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/283/052/d4debfc45bda880e8f4f9994f0762f08.jpg",
+           :language "ko",
+           :id "release_ko_52283",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=52730",
+           :genre "확장팩",
+           :date #inst "2026-09-18T00:00:00.000-00:00"}
+ #:release{:name "CYBER EDEN【BTK-22】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/49323",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/323/049/5819b1bf6942e6b32cf7d8bf0fbcc9d4.jpg",
+           :language "ko",
+           :id "release_ko_49323",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=49006",
+           :genre "확장팩",
+           :date #inst "2026-07-16T00:00:00.000-00:00"}
+ #:release{:name "WORLD CONVERGENCE【BTK-21】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/47740",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/740/047/308c3eb551a6107bcb00b174473bb4ae.jpg",
+           :language "ko",
+           :id "release_ko_47740",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=47744",
+           :genre "확장팩",
+           :date #inst "2026-05-29T00:00:00.000-00:00"}
+ #:release{:name "HERO OF HOPE【STK-21】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/47737",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/737/047/a1bac5afa3f06e1f5b8a5430b4685266.png",
+           :language "ko",
+           :id "release_ko_47737",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=47940",
+           :genre "구축완료 덱",
+           :date #inst "2026-05-29T00:00:00.000-00:00"}
+ #:release{:name "PROTECTOR OF LIGHT【STK-20】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/47729",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/729/047/7fd8fdd3976b7012e48886968ba8d240.png",
+           :language "ko",
+           :id "release_ko_47729",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=47895",
+           :genre "구축완료 덱",
+           :date #inst "2026-05-29T00:00:00.000-00:00"}
+ #:release{:name "스페셜 리미티드 카드 팩 vol.2【LMK-2.0】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/47513",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/513/047/18e84db4b70b932bd45f073e0810352e.jpg",
+           :language "ko",
+           :id "release_ko_47513",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=47520",
+           :genre "관련상품",
+           :date #inst "2026-04-17T00:00:00.000-00:00"}
+ #:release{:name "CHAIN OF LIBERATION【EXK-08】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/46583",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/583/046/2370c4db3df1faf08d6e17ade48502f9.jpg",
+           :language "ko",
+           :id "release_ko_46583",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=46212",
+           :genre "확장팩",
+           :date #inst "2026-02-25T00:00:00.000-00:00"}
+ #:release{:name "스페셜 리미티드 카드 팩 vol.1【LMK-1.0】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/45363",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/363/045/bac5eb45f5ea2fd69b9bf93980ba1df7.jpg",
+           :language "ko",
+           :id "release_ko_45363",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=45492",
+           :genre "관련상품",
+           :date #inst "2025-12-19T00:00:00.000-00:00"}
+ #:release{:name "엘리멘트 석세서【BTK-18】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/45014",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/014/045/dbe4bd7ab6cd17ceb2aba0fcd10b0a58.jpg",
+           :language "ko",
+           :id "release_ko_45014",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=45019",
+           :genre "확장팩",
+           :date #inst "2025-11-19T00:00:00.000-00:00"}
+ #:release{:name "디지몬 리버레이터【EXK-07】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/44927",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/927/044/86c361a122fc3985c1dc66c9928b7c8c.jpg",
+           :language "ko",
+           :id "release_ko_44927",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=44257",
+           :genre "확장팩",
+           :date #inst "2025-10-24T00:00:00.000-00:00"}
+ #:release{:name "-동화의 무도-【STK-19】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/44177",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/177/044/e92e0d010a530f08a6c226f87cd2c5b9.png",
+           :language "ko",
+           :id "release_ko_44177",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=43956",
+           :genre "구축완료 덱",
+           :date #inst "2025-09-19T00:00:00.000-00:00"}
+ #:release{:name "-선풍의 수호자-【STK-18】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/44172",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/172/044/6f2787bf59273ae9a4f46dbd766aa8a0.png",
+           :language "ko",
+           :id "release_ko_44172",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=43957",
+           :genre "구축완료 덱",
+           :date #inst "2025-09-19T00:00:00.000-00:00"}
+ #:release{:name "시크릿 크라이시스【BTK-17】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/43669",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/669/043/a530507af492ba4b80f2e165a43e7a99.jpg",
+           :language "ko",
+           :id "release_ko_43669",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=43359",
+           :genre "확장팩",
+           :date #inst "2025-08-22T00:00:00.000-00:00"}
+ #:release{:name "동화의 무도【STK-19】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/44177",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/177/044/e92e0d010a530f08a6c226f87cd2c5b9.png",
+           :language "ko",
+           :id "release_ko_44177",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=43956",
+           :genre "구축완료 덱",
+           :date #inst "2025-09-19T00:00:00.000-00:00"}
+ #:release{:name "선풍의 수호자【STK-18】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/44172",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/172/044/6f2787bf59273ae9a4f46dbd766aa8a0.png",
+           :language "ko",
+           :id "release_ko_44172",
+           :card-image-language "ko",
+           :cardlist-uri
+           #uri "https://digimoncard.co.kr/index.php?mid=cardlist&category=43957",
+           :genre "구축완료 덱",
+           :date #inst "2025-09-19T00:00:00.000-00:00"}
  #:release{:name "디지몬 카드 게임 오피셜 카드 슬리브 2025 Ver.1.0",
            :product-uri
            #uri "https://digimoncard.co.kr/products/40424",
@@ -581,23 +821,53 @@
            :card-image-language "ko",
            :genre "확장팩",
            :date #inst "2026-03-20T00:00:00.000-00:00"}
- #:release{:name "PROTECTOR OF LIGHT",
+ #:release{:name "TIME STRANGER【BT-24】",
            :product-uri
-           #uri "https://digimoncard.co.kr/products/47729",
+           #uri "https://digimoncard.co.kr/products/53198",
            :image-uri
-           #uri "https://digimoncard.co.kr/files/extravar_upload/135/729/047/a130891762c4f1cfb2663248bf109b9a.png",
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/198/053/fccd00c68a713e29b6911ed9be69e218.jpg",
            :language "ko",
-           :id "release_ko_47729",
-           :card-image-language "ko",
-           :genre "구축완료 덱",
-           :date #inst "2026-05-29T00:00:00.000-00:00"}
- #:release{:name "HACKERS' SLUMBER【BT-23】",
-           :product-uri
-           #uri "https://digimoncard.co.kr/products/52283",
-           :image-uri
-           #uri "https://digimoncard.co.kr/files/extravar_upload/135/283/052/d4debfc45bda880e8f4f9994f0762f08.jpg",
-           :language "ko",
-           :id "release_ko_52283",
+           :id "release_ko_53198",
            :card-image-language "ko",
            :genre "확장팩",
-           :date #inst "2026-09-18T00:00:00.000-00:00"})
+           :date #inst "2026-11-20T00:00:00.000-00:00"}
+ #:release{:name "OVER THE X【BTK-20】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/46831",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/831/046/a0f218e4a48cb08a400b1660f53fae7c.jpg",
+           :language "ko",
+           :id "release_ko_46831",
+           :card-image-language "ko",
+           :genre "확장팩",
+           :date #inst "2026-03-20T00:00:00.000-00:00"}
+ #:release{:name "크로스 에볼루션【BTK-19】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/45771",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/771/045/3c641e821cbc8886fb39320be371a432.jpg",
+           :language "ko",
+           :id "release_ko_45771",
+           :card-image-language "ko",
+           :genre "확장팩",
+           :date #inst "2026-01-23T00:00:00.000-00:00"}
+ #:release{:name "인퍼널 어센션【EXK-06】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/42664",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/664/042/18b402553555ffafa1a5393e5a87b124.jpg",
+           :language "ko",
+           :id "release_ko_42664",
+           :card-image-language "ko",
+           :genre "확장팩",
+           :date #inst "2025-07-18T00:00:00.000-00:00"}
+ #:release{:name "DAWN OF LIBERATOR【EXK-11】",
+           :product-uri
+           #uri "https://digimoncard.co.kr/products/56023",
+           :image-uri
+           #uri "https://digimoncard.co.kr/files/extravar_upload/135/023/056/5c10f209b39552f6e6d19fd12f4e5a4b.jpg",
+           :language "ko",
+           :id "release_ko_56023",
+           :card-image-language "ko",
+           :genre "확장팩",
+           :date #inst "2026-12-23T00:00:00.000-00:00"})

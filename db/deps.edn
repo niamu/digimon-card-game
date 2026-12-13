@@ -7,6 +7,7 @@
         com.taoensso/timbre-slf4j             {:mvn/version "6.6.1"}
         clj-http/clj-http                     {:mvn/version "3.12.3"}
         hickory/hickory                       {:mvn/version "0.7.1"}
-        org.slf4j/slf4j-api                   {:mvn/version "2.0.17"}}
+        org.slf4j/slf4j-api                   {:mvn/version "2.0.17"}
+        org.sejda.imageio/webp-imageio        {:mvn/version "0.1.6"}}
  :aliases {:ingest {:exec-fn dcg.db.core/ingest}
            :export {:exec-fn dcg.db.core/-main}}}

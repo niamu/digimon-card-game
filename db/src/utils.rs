@@ -8,7 +8,7 @@ use opencv::{
     prelude::MatTraitConst,
 };
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn free_string(ptr: *mut c_char) {
     unsafe {
         if !ptr.is_null() {

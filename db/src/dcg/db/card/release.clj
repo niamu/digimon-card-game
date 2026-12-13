@@ -279,6 +279,10 @@
                     (re-find #"category=(\d+)")
                     second
                     parse-long)
+        href (cond-> href
+               ;; Fix ST-25 cardlist link typo
+               (= language "ja") (string/replace "category=5031265"
+                                                 "category=503125"))
         release-name (if (string/blank? title)
                        genre
                        title)
@@ -447,10 +451,14 @@
               (select/descendant (select/id "maincontent")
                                  (select/tag "article")))
              (pmap (partial product origin))
-             (map (fn [{:release/keys [genre] :as r}]
+             (map (fn [{:release/keys [genre product-uri] :as r}]
                     (cond-> r
                       (string/blank? genre)
-                      (assoc :release/genre "확장팩"))))
+                      (assoc :release/genre "확장팩")
+                      (= product-uri
+                         (URI. "https://digimoncard.co.kr/products/47729"))
+                      (assoc :release/cardlist-uri
+                             (URI. "https://digimoncard.co.kr/index.php?mid=cardlist&category=47895")))))
              (concat
               ;; NOTE: The Korean site removes older products.
               ;; Populate them from archived resources.

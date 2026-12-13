@@ -5,12 +5,12 @@ use opencv::{
     prelude::*,
 };
 
-use std::ffi::{c_ulonglong, CStr};
+use std::ffi::{CStr, c_ulonglong};
 use std::os::raw::c_char;
 
 use crate::utils;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn image_hash(image_path: *const c_char) -> c_ulonglong {
     let image_path: &str = unsafe { CStr::from_ptr(image_path).to_str().unwrap() };
     let mut image_mat = cv::imgcodecs::imread(image_path, cv::imgcodecs::IMREAD_COLOR).unwrap();
@@ -21,7 +21,7 @@ pub extern "C" fn image_hash(image_path: *const c_char) -> c_ulonglong {
     u64::from_be_bytes(hash_value.data_bytes().unwrap().try_into().unwrap())
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn image_roi_hash(image_path: *const c_char) -> c_ulonglong {
     let image_path: &str = unsafe { CStr::from_ptr(image_path).to_str().unwrap() };
     let mut image_mat = cv::imgcodecs::imread(image_path, cv::imgcodecs::IMREAD_COLOR).unwrap();

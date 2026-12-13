@@ -109,7 +109,7 @@ const RARITY_STAMPS: [Template; 23] = [
     },
 ];
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn supplemental_rarity(image_path: *const c_char) -> i32 {
     let image_path: &str = unsafe { CStr::from_ptr(image_path).to_str().unwrap() };
     let mut image_mat = cv::imgcodecs::imread(image_path, cv::imgcodecs::IMREAD_COLOR).unwrap();

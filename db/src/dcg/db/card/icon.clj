@@ -29,8 +29,7 @@
       (or (re-matches #".アセンブリ\-[0-9]." text)
           (re-matches #".Assembly\s\-[0-9]." text)
           (re-matches #".组装\-[0-9]." text)
-          ;; TODO: KO Assembly
-          ) :assembly
+          (re-matches #".어셈블리\s\-[0-9]." text)) :assembly
       (or (re-matches #".ルール." text)
           (re-matches #".Rule." text)
           (re-matches #".规则." text)
@@ -205,11 +204,11 @@
                                             (= language "ja")))
                                   first
                                   ((fn [{:card/keys [icons]
-                                        {dual-icons :card/icons} :card/dual}]
+                                         {dual-icons :card/icons} :card/dual}]
                                      (concat icons
                                              dual-icons)))
                                   (reduce (fn [m {:icon/keys [index text field]
-                                                 :as icon}]
+                                                  :as icon}]
                                             (let [ja-text (without-brackets text)]
                                               (assoc m
                                                      [field ja-text index] icon
@@ -222,11 +221,11 @@
                                             (= language "en")))
                                   first
                                   ((fn [{:card/keys [icons]
-                                        {dual-icons :card/icons} :card/dual}]
+                                         {dual-icons :card/icons} :card/dual}]
                                      (concat icons
                                              dual-icons)))
                                   (remove (fn [{icon-type :icon/type
-                                               :icon/keys [text]}]
+                                                :icon/keys [text]}]
                                             (let [text (without-brackets text)]
                                               (or icon-type
                                                   (get translations text)
@@ -235,8 +234,8 @@
                                                         en-mentions))))))
                          translations
                          (reduce (fn [m {:icon/keys [text
-                                                    index
-                                                    field]}]
+                                                     index
+                                                     field]}]
                                    (let [text (without-brackets text)
                                          ja-text (get m text)
                                          {icon-type :icon/type
@@ -258,7 +257,7 @@
                          (fn [icons]
                            (->> icons
                                 (map (fn [{:icon/keys [text index field]
-                                          :as icon}]
+                                           :as icon}]
                                        (let [text (without-brackets text)
                                              ja-text (get translations text)
                                              {icon-type :icon/type}
@@ -280,7 +279,7 @@
                                                       :mention))))))))
                          cards
                          (map (fn [{:card/keys [icons] :as card
-                                   {dual-icons :card/icons} :card/dual}]
+                                    {dual-icons :card/icons} :card/dual}]
                                 (cond-> card
                                   (some (fn [{icon-type :icon/type}]
                                           (nil? icon-type))

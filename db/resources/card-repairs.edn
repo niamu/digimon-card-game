@@ -1,4 +1,22 @@
-{"BT1-003"
+{"BD01-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 3))}
+ "BD01-03"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 4))}
+ "BD01-05"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 5))}
+ "BD02-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 3))}
+ "BD02-03"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 4))}
+ "BD02-04"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 5))}
+ "BT1-003"
  {"en" (fn [card]
          (assoc card :card/rarity "R"))}
  "BT1-011"
@@ -143,7 +161,14 @@
  "BT1-085"
  {"zh-Hans" (fn [card]
               (assoc card :card/security-effect
-                     "【安防】不支付费用登场此卡牌。"))}
+                     "【安防】不支付费用登场此卡牌。"))
+  "ko" (fn [card]
+         (update card
+                 :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "전부는 S 어택+1(체크 매수+1)"
+                                           "전부는 《S 어택 +1》(체크 매수+1)")))))}
  "BT1-086"
  {"zh-Hans" (fn [card]
               (dissoc card :card/inherited-effect))}
@@ -204,8 +229,8 @@
          (assoc card :card/name "Symphony No. 1 <Polyphony>"))}
  "BT1-110"
  {"ko" (fn [{:card/keys [language number]
-             {:image/keys [source]} :card/image
-             :as card}]
+            {:image/keys [source]} :card/image
+            :as card}]
          (cond-> card
            (= source (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/488/001/041bb4f6ddaf7187fd54b44b9aaa7924.png"))
            (assoc :card/id (format "card/%s_%s_P%d"
@@ -278,6 +303,9 @@
               (assoc card :card/attribute "病毒种"))
   "ko" (fn [card]
          (assoc card :card/dp 11000))}
+ "BT2-024"
+ {"ko" (fn [card]
+         (assoc card :card/form "성숙기"))}
  "BT2-025"
  {"en" (fn [card]
          (assoc card
@@ -321,10 +349,12 @@
  {"zh-Hans" (fn [{:card/keys [parallel-id] :as card}]
               (cond-> card
                 (= parallel-id 1)
-                (assoc :card/block-icon 0)))}
+                (assoc :card/block-icon 0)))
+  "ko" (fn [card]
+         (assoc card :card/form "성숙기"))}
  "BT2-047"
  {"ja" (fn [{{:image/keys [source]} :card/image
-             :card/keys [parallel-id] :as card}]
+            :card/keys [parallel-id] :as card}]
          (cond-> card
            (= source (java.net.URI. "https://digimoncard.com/images/cardlist/card/BT2-047_P3.png"))
            (assoc :card/block-icon 0)))
@@ -334,12 +364,15 @@
            (= source (java.net.URI. "https://world.digimoncard.com/images/cardlist/card/BT2-047_P2.png"))
            (assoc :card/block-icon 0)))
   "zh-Hans" (fn [{{:image/keys [source]} :card/image
-                  :card/keys [parallel-id] :as card}]
+                 :card/keys [parallel-id] :as card}]
               (cond-> card
                 (= parallel-id 2)
                 (assoc :card/block-icon 0)
                 (= source (java.net.URI. "https://source.windoent.com/dtcg/Picture/1777626642696BT2-047_BT25.png"))
                 (assoc :card/block-icon 0)))}
+ "BT2-056"
+ {"ko" (fn [card]
+         (assoc card :card/form "성숙기"))}
  "BT2-057"
  {"en" (fn [card]
          (assoc card :card/attribute "Vaccine"))}
@@ -520,7 +553,9 @@
  {"ja" (fn [card]
          (assoc card :card/dp 4000))
   "ko" (fn [card]
-         (assoc card :card/type "환수형"))}
+         (assoc card
+                :card/form "성숙기"
+                :card/type "환수형"))}
  "BT3-025"
  {"ja" (fn [card]
          (assoc card :card/dp 4000))}
@@ -990,6 +1025,12 @@
          (assoc card :card/rarity "C"))
   "zh-Hans" (fn [card]
               (assoc card :card/rarity "C"))}
+ "BT5-010"
+ {"ko" (fn [card]
+         (assoc card :card/form "성숙기"))}
+ "BT5-011"
+ {"ko" (fn [card]
+         (assoc card :card/form "성숙기"))}
  "BT5-012"
  {"zh-Hans" (fn [card]
               (assoc card
@@ -1044,6 +1085,17 @@
  "BT5-038"
  {"zh-Hans" (fn [card]
               (assoc card :card/play-cost 5))}
+ "BT5-046"
+ {"en" (fn [{{:image/keys [source]} :card/image :as card}]
+         (cond-> card
+           (= source
+              (java.net.URI. "https://world.digimoncard.com/images/cardlist/card/BT5-046_P1.png"))
+           (assoc :card/block-icon 0)))
+  "zh-Hans" (fn [{{:image/keys [source]} :card/image :as card}]
+              (cond-> card
+                (= source
+                   (java.net.URI. "https://source.windoent.com/dtcg/Picture/1792143940737BT5-046_JUDGE2.png"))
+                (assoc :card/block-icon 0)))}
  "BT5-061"
  {"en" (fn [card]
          (assoc card :card/rarity "C"))}
@@ -1565,6 +1617,11 @@
            (not inherited-effect)
            (assoc :card/inherited-effect
                   "【消滅時】メモリーを+1する。")))}
+ "BT7-105"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/play-cost)
+                  (assoc :card/use-cost 4)))}
  "BT8-001"
  {"ja" (fn [card]
          (assoc card :card/type "レッサー型"))}
@@ -2587,7 +2644,14 @@
                           (str "【进化】拥有“Xros Heart”特征的Lv.3 起2")))))}
  "BT10-042"
  {"en" (fn [card]
-         (assoc card :card/category :digimon))}
+         (assoc card :card/category :digimon))
+  "ko" (fn [card]
+         (update card
+                 :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【진화 시】상대 턴 종료까지 상대 디지몬 전부에게 S 어택-1.【상대의 턴】S 어택을 가진 상대 디지몬 전부의 진화 시/어택 시 효과 무효, 이 디지몬에게 어택 불가."
+                                           "【진화 시】상대의 턴 종료까지 상대의 디지몬 전부에게 《S 어택 -1》을 준다. 【상대의 턴】《S 어택》을 가진 상대의 디지몬 전부의 【진화 시】 효과와 【어택 시】 효과는 발휘하지 않고, 이 디지몬에게 어택할 수 없다.")))))}
  "BT10-046"
  {"en" (fn [{:card/keys [parallel-id] :as card}]
          (cond-> (assoc card :card/rarity "U")
@@ -2634,7 +2698,14 @@
                   :color/color :yellow}]))}
  "BT10-057"
  {"en" (fn [card]
-         (assoc card :card/category :digimon))}
+         (assoc card :card/category :digimon))
+  "ko" (fn [card]
+         (update card
+                 :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【진화 시】자신 디지몬 1마리를 레스트시킬 수 있다. 그 후 특징으로「식물형」/「요정형」포함 레스트 상태 자신 디지몬 1마리마다 메모리+1(2 이상 시 액티브+관통).【자신의 턴】레스트 상태 자신 디지몬 2마리마다 S 어택+1, DP+2000."
+                                           "【진화 시】자신의 디지몬 1마리를 레스트시킬 수 있다. 그 후, 특징으로 「식물형」 또는 「요정형」을 포함하는 레스트 상태인 자신의 디지몬 1마리마다 메모리+1. 이 효과로 메모리+2 이상 했을 때, 이 디지몬을 액티브로 하고, 이 턴 동안 이 디지몬은 《관통》을 얻는다. 【자신의 턴】레스트 상태의 자신의 디지몬 2마리마다 이 디지몬을 DP+2000 하고, 《시큐리티 어택+1》을 얻는다.")))))}
  "BT10-059"
  {"ko" (fn [card]
          (assoc card :card/color
@@ -2933,7 +3004,14 @@
                       (fn [s]
                         (cond->> s
                           (not (re-find (re-pattern "^.?进化[】〕]") s))
-                          (str "【进化】拥有“皇家骑士”特征的Lv.6 起5")))))}
+                          (str "【进化】拥有“皇家骑士”特征的Lv.6 起5")))))
+  "ko" (fn [card]
+         (update card
+                 :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【진화】특징「로얄 나이츠」를 가진 Lv.6:코스트5 【진화 시】패/트래시에서 특징「로얄 나이츠」를 가진 등장 코스트 13 이하 카드 1장을 진화원 아래에. 놓은 카드의 진화 시 효과 1개 발휘. 그 후 진격.【서로의 턴】진화원에 특징「로얄 나이츠」를 가진 카드가 있는 동안, 관통과 블로커 획득, 1장마다 S 어택+1."
+                                           "【진화】『특징으로 「로얄 나이츠」를 가진 Lv.6』에서 5【진화 시】자신의 패 또는 트래시에서 특징으로 「로얄 나이츠」를 가진 등장 코스트 13 이하의 카드 1장을 이 디지몬의 진화원 아래에 놓을 수 있다. 놓은 카드의 【진화 시】 효과 1개를 이 디지몬의 효과로써 발휘한다. 그 후, 《진격》. 【서로의 턴】이 디지몬의 진화원에 특징으로 「로얄 나이츠」를 가진 카드가 있는 동안, 이 디지몬은 《관통》과 《블로커》를 얻고, 1장마다 《시큐리티 어택+1》을 얻는다.")))))}
  "BT11-007"
  {"en" (fn [card]
          (-> card
@@ -3049,7 +3127,18 @@
                         (-> s
                             (string/replace (re-pattern "≪数码合体-2≫.*?“麻雀兽”\\s*") "")
                             string/trim
-                            (str "\n≪数码合体-2≫“奥米加高吼兽”X“吉克暴龙兽”X“弩炮兽”X“多鲁路兽”X“星星兽S”X“麻雀兽”")))))}
+                            (str "\n≪数码合体-2≫“奥米加高吼兽”X“吉克暴龙兽”X“弩炮兽”X“多鲁路兽”X“星星兽S”X“麻雀兽”")))))
+  "ko" (fn [card]
+         (update card
+                 :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【속공】(등장한 턴에도 어택할 수 있다)【머티리얼 세이브4】(소멸할 때, 진화원 카드 4장을 테이머 1명 아래에 놓을 수 있다)【등장 시】이 디지몬의 DP 이하의 상대 디지몬 1마리를 소멸시킨다.【서로의 턴】진화원 2장마다 이 디지몬을 DP +1000.【디지크로스-2】오메가샤우트몬×지크그레이몬×바리스타몬×도루루몬×스타몬즈×스패로우몬"
+                                           "《속공》(이 디지몬은 등장한 턴에도 어택할 수 있다) 《머티리얼 세이브 4》(이 디지몬이 소멸할 때, 이 디지몬의 디지크로스 조건에 있는 진화원의 카드 4장을 자신의 테이머 1명의 아래에 놓을 수 있다) 【등장 시】이 디지몬의 DP 이하의 상대의 디지몬 1마리를 소멸시킨다. 【서로의 턴】이 디지몬의 진화원 2장마다 이 디지몬을 DP +1000.≪디지크로스 -2≫ 「오메가샤우트몬」×「지크그레이몬」×「바리스타몬」×「도루루몬」×「스타몬즈」×「스패로우몬」")))))}
+ "BT11-020"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/inherited-effect
+                     "【攻击时】[每回合1次]当我方的场上存在驯兽师时,将对方1只Lv.3的数码宝贝放回到其手牌中。"))}
  "BT11-030"
  {"en" (fn [card]
          (update card :card/effect
@@ -3097,13 +3186,19 @@
                 :card/type "돌연변이형"))}
  "BT11-069"
  {"ko" (fn [card]
-         (assoc card :card/color
-                [{:color/id "color/BT11-069_index0"
-                  :color/index 0
-                  :color/color :black}
-                 {:color/id "color/BT11-069_index1"
-                  :color/index 1
-                  :color/color :red}]))}
+         (-> card
+             (assoc :card/color
+                    [{:color/id "color/BT11-069_index0"
+                      :color/index 0
+                      :color/color :black}
+                     {:color/id "color/BT11-069_index1"
+                      :color/index 1
+                      :color/color :red}])
+             (update :card/effect
+                     (fn [s]
+                       (some-> s
+                               (string/replace "【진화】「메탈그레이몬」:코스트1 【진화 시】상대 턴 종료까지 DP 마이너스/퇴화 효과 무효. 그 후, 진화원에「메탈그레이몬」/「X항체」있으면 DP 6000 이하 상대 디지몬 1마리 소멸."
+                                               "【진화】「메탈그레이몬」 코스트 1【진화 시】상대의 턴 종료까지 이 디지몬은 상대의 효과로 DP가 마이너스되지 않고, 《퇴화》의 효과를 받지 않는다. 그 후, 이 디지몬의 진화원에 「메탈그레이몬」/「X항체」가 있다면 DP 6000 이하의 상대의 디지몬 1마리를 소멸시킨다."))))))}
  "BT11-071"
  {"en" (fn [card]
          (update card :card/effect
@@ -3296,6 +3391,20 @@
                           (if (string/ends-with? source "BT12-012_P1.png")
                             (java.net.URI. "https://world.digimoncard.com/images/cardlist/card/BT11-012_P1.png")
                             source)))))}
+ "BT12-017"
+ {"ko" (fn [card]
+         (update card :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【S 어택+1】(체크 매수+1)【진화 시】DP 6000 이하의 상대의 디지몬 1마리를 소멸시킨다. 진화원에 레드인 테이머 카드가 있다면 대신 DP 이하의 상대 디지몬 1마리를 소멸시킨다.【소멸 시】자신의 패/트래시에서 「우정혼」1장을 코스트를 지불하지 않고 등장시킬 수 있다."
+                                           "《S 어택 +1》 (이 디지몬이 체크하는 매수 +1) 【진화 시】DP 6000 이하의 상대의 디지몬 1마리를 소멸시킨다. 이 디지몬의 진화원에 레드인 테이머 카드가 있다면, 대신 이 디지몬의 DP이하의 상대의 디지몬 1마리를 소멸시킨다. 【소멸 시】자신의 패/트래시에서, 「우정훈」 1장을 코스트를 지불하지 않고 등장시킬 수 있다.")))))}
+ "BT12-018"
+ {"ko" (fn [card]
+         (update card :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【돌진】(어택 시 대상을 가장 DP 높은 액티브 상대 디지몬으로 변경 가능)【진화 시】DP 6000 이하 상대 디지몬 1마리 소멸.【어택 시】DP 6000 이하 상대 디지몬 1마리 소멸. 소멸 못 시켰다면 시큐리티 위에서부터 1장 파기."
+                                           "《돌진》(이 디지몬이 어택했을 때, 어택의 대상을 가장 DP가 높은 액티브 상태인 상대의 디지몬 1마리로 변경할 수 있다) 【진화 시】DP 6000 이하의 상대의 디지몬 1마리를 소멸시킨다. 【어택 시】DP 6000 이하의 상대의 디지몬 1마리를 소멸시킨다. 이 효과로 소멸하지 않았다면, 상대의 시큐리티를 위에서부터 1장 파기한다.")))))}
  "BT12-021"
  {"en" (fn [card]
          (update card :card/inherited-effect
@@ -3324,6 +3433,13 @@
                    (some-> s
                            (string/replace "there is a green card"
                                            "it has a green digivolution card")))))}
+ "BT12-031"
+ {"ko" (fn [card]
+         (update card :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【진화】「황제드라몬: 드래곤 모드」:코스트2 【진화 시】진화원을 갖지 않은 상대 디지몬 전부를 레스트시킨다. 그 후, 레스트 상태인 상대 디지몬 1마리를 패로 되돌린다(대체효과 있음).【서로의 턴】진화원 색 1색마다 DP +1000. 2색 이상 시 S 어택+1과 블로커 획득."
+                                           "【진화】「황제드라몬: 드래곤 모드」 코스트 2【진화 시】진화원을 갖지 않은 상대의 디지몬 전부를 레스트시킨다. 그 후, 레스트 상태인 상대의 디지몬 1마리를 패로 되돌린다. 이 디지몬의 진화원에서 「황제드라몬: 드래곤 모드」 1장을 패로 되돌리는 것으로, 대신 레스트 상태인 상대의 디지몬 전부를 덱 아래로 되돌린다. 【서로의 턴】이 디지몬의 진화원의 색 1색마다, 이 디지몬을 DP +1000. 진화원이 2색 이상 있는 이 디지몬은 《S 어택 +1》과 《블로커》를 얻는다.")))))}
  "BT12-034"
  {"en" (fn [card]
          (-> card
@@ -3331,6 +3447,13 @@
              (update :card/effect
                      (fn [s]
                        (string/replace s "from Koromon" "from [Koromon]")))))
+  "zh-Hans" (fn [card]
+              (update card
+                      :card/inherited-effect
+                      (fn [s]
+                        (some-> s
+                                (string/replace "【我方的回合】此数码宝贝的DP+2000。"
+                                                "【我方的回合】[每回合1次]当我方的黄色/红色驯兽师转换为休息状态时,直到回合结束为止,对方1只数码宝贝的DP-2000。")))))
   "ko" (fn [card]
          (assoc card
                 :card/type "공룡형"
@@ -3401,13 +3524,19 @@
                    (-> s
                        (string/replace (re-pattern "^Digivolve\\s") "[Digivolve] ")))))
   "ko" (fn [card]
-         (assoc card :card/color
-                [{:color/id "color/BT12-043_index0"
-                  :color/index 0
-                  :color/color :yellow}
-                 {:color/id "color/BT12-043_index1"
-                  :color/index 1
-                  :color/color :red}]))}
+         (-> card
+             (assoc :card/color
+                    [{:color/id "color/BT12-043_index0"
+                      :color/index 0
+                      :color/color :yellow}
+                     {:color/id "color/BT12-043_index1"
+                      :color/index 1
+                      :color/color :red}])
+             (update :card/effect
+                     (fn [s]
+                       (some-> s
+                               (string/replace "【진화】명칭에「라이즈그레이몬」포함 Lv.5:코스트3 【진화 시】턴 종료까지 상대 디지몬 1마리+시큐리티 디지몬 전부, 옐로/레드인 자신 테이머 1명마다 DP -3000.【자신의 턴】「최건우」전부 S 어택+1 획득, DP +3000."
+                                               "【진화】명칭에 「라이즈그레이몬」을 포함하는 Lv.5 : 코스트 3【진화 시】턴 종료까지 상대의 디지몬 1마리와 시큐리티 디지몬 전부를 옐로/레드인 자신의 테이머 1명마다, DP -3000. 【자신의 턴】자신의 「최건우」 전부는 《S 어택 +1》 (이 디지몬이 체크하는 매수 +1)을 얻고, DP +3000."))))))}
  "BT12-047"
  {"en" (fn [card]
          (update card :card/inherited-effect
@@ -3515,8 +3644,7 @@
                   :color/color :red}]))}
  "BT12-063"
  {"en" (fn [card]
-         (update card
-                 :card/inherited-effect
+         (update card :card/inherited-effect
                  (fn [s]
                    (string/replace s
                                    "[Your Turn]"
@@ -3532,8 +3660,7 @@
                             (str "\n≪数码合体-2≫1张记述有《保存》的数码宝贝卡牌")))))}
  "BT12-064"
  {"en" (fn [card]
-         (update card
-                 :card/inherited-effect
+         (update card :card/inherited-effect
                  (fn [s]
                    (string/replace s
                                    "[Your Turn]"
@@ -3554,14 +3681,19 @@
  "BT12-070"
  {"ko" (fn [card]
          (-> card
-             (assoc :card/level 6)
-             (assoc :card/color
+             (assoc :card/level 6
+                    :card/color
                     [{:color/id "color/BT12-070_index0"
                       :color/index 0
                       :color/color :black}
                      {:color/id "color/BT12-070_index1"
                       :color/index 1
-                      :color/color :red}])))}
+                      :color/color :red}])
+             (update :card/effect
+                     (fn [s]
+                       (some-> s
+                               (string/replace "【진화】명칭에「메탈그레이몬」포함 Lv.5:코스트3 【돌진】(어택 대상 변경 가능)【진화 시】상대 턴 종료까지 재기동 획득, DP +3000.【서로의 턴】턴에 1회, 어택 대상 변경 시 이 디지몬 액티브화."
+                                               "【진화】명칭에 「메탈그레이몬」을 포함하는 Lv.5 : 코스트 3《돌진》(이 디지몬이 어택했을 때, 어택의 대상을 가장 DP가 높은 액티브 상태인 상대의 디지몬 1마리로 변경할 수 있다) 【진화 시】상대의 턴 종료까지, 이 디지몬은 《재기동》을 얻고, DP +3000. 【서로의 턴】［턴에 1회］어택의 대상이 변경되었을 때, 이 디지몬을 액티브로 한다."))))))}
  "BT12-072"
  {"ko" (fn [card]
          (assoc card :card/color
@@ -3701,9 +3833,23 @@
                   :color/color :red}]))}
  "BT12-093"
  {"ko" (fn [card] (assoc card :card/type "헌터"))}
+ "BT12-095"
+ {"ko" (fn [card]
+         (update card :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "【자신의 메인 페이즈 개시 시】【등장 시】상대의 턴 종료까지 명칭에 「아구몬」/「그레이몬」을 포함하는 자신의 디지몬 1마리는 블로커를 얻고, DP +1000.【자신의 턴】자신의 디지몬이 명칭에 「그레이몬」/「오메가몬」을 포함하는 디지몬으로 진화했을 때, 이 테이머를 레스트시키는 것으로, 메모리 +1."
+                                           "【자신의 메인 페이즈 개시 시】【등장 시】상대의 턴 종료까지, 명칭에 「아구몬」/「그레이몬」을 포함하는 자신의 디지몬 1마리는 《블로커》를 얻고, DP +1000. 【자신의 턴】자신의 디지몬이 명칭에 「그레이몬」/「오메가몬」을 포함하는 디지몬으로 진화할 때, 이 테이머를 레스트 시키는 것으로, 메모리 +1.")))))}
  "BT12-096"
  {"ja" (fn [card] (assoc card :card/type "ハンター"))
-  "ko" (fn [card] (assoc card :card/type "헌터"))}
+  "ko" (fn [card]
+         (-> card
+             (assoc :card/type "헌터")
+             (update :card/effect
+                     (fn [s]
+                       (some-> s
+                               (string/replace "「세이브」"
+                                               "≪세이브≫"))))))}
  "BT12-097"
  {"ko" (fn [card] (assoc card :card/type "헌터"))}
  "BT12-104"
@@ -3892,6 +4038,13 @@
              (dissoc :card/security-effect)
              (assoc :card/effect
                     "[When Digivolving] You may play 1 level 4 or lower card with the [Dark Animal] or [SoC] trait from your trash without paying the cost. If [Eiji Nagasumi] is in this Digimon's digivolution cards, add 2 to the number of cards this effect may play.\n[When Attacking][Once Per Turn] By deleting 1 of your opponent's level 3 or lower Digimon, unsuspend this Digimon. For each of your Digimon, add 1 to the level this effect may choose.\n[Your Turn] The turn end condition is the opponent having 3 or more memory.")))}
+ "BT14-086"
+ {"ko" (fn [card]
+         (assoc card
+                :card/effect
+                "【시큐리티】이 카드를 코스트를 지불하지 않고 등장시킨다. 【자신의 메인 페이즈 개시 시】상대의 디지몬이 있다면, 메모리 +1. 【메인】명칭에 「워매몬」/「퍼펫몬」을 포함하거나 특징으로 「디지대」를 가진 자신의 디지몬 1마리에게 《마인드 링크》(이 테이머를 진화원에 테이머 카드가 없는 그 디지몬의 진화원 아래에 놓는다)."
+                :card/inherited-effect
+                "【서로의 턴】명칭에 「워매몬」/「퍼펫몬」을 포함하거나 특징으로 「디지대」를 가진 이 디지몬은 《재밍》과 《재기동》을 얻는다. 【서로의 턴 종료 시】이 디지몬의 진화원에서 「타마히메 사츠키」 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
  "BT14-098"
  {"en" (fn [card]
          (assoc card :card/type "D-Brigade"))}
@@ -3962,11 +4115,14 @@
                   (assoc :card/inherited-effect
                          "《溢出《-3》》（若从战斗区或卡牌的下方,被送到除此以外的场所的场合,则内存值-3）")))
   "ko" (fn [card]
-         (update card :card/effect
-                 (fn [s]
-                   (string/replace s
-                                   "[턴에 1회}"
-                                   "［턴에 1회］"))))}
+         (-> card
+             (update :card/effect
+                     (fn [s]
+                       (string/replace s
+                                       "[턴에 1회}"
+                                       "［턴에 1회］")))
+             (assoc :card/inherited-effect
+                    "《오버플로우 《-3》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -3)")))}
  "BT15-042"
  {"en" (fn [{{:image/keys [source]} :card/image :as card}]
          (cond-> (assoc card :card/effect
@@ -4050,6 +4206,23 @@
                  (fn [s]
                    (-> s
                        (string/replace (re-pattern "\\s.DigiXros.*") "")))))}
+ "BT15-086"
+ {"ko" (fn [card]
+         (assoc card
+                :card/effect
+                "【시큐리티】이 카드를 코스트를 지불하지 않고 등장시킨다. 【자신의 메인 페이즈 개시 시】자신의 패에서 특징으로 「머신형」/「사이보그형」/「SoC」를 가진 카드 1장을 파기하는 것으로, 메모리 +1. 【메인】특징으로 「머신형」/「사이보그형」/「SoC」를 가진 자신의 디지몬 1마리에게 《마인드 링크》(이 테이머를 진화원에 테이머카드가 없는 디지몬의 진화원 아래에 놓는다)."
+                :card/inherited-effect
+                "【서로의 턴】특징으로 「머신형」/「사이보그형」/「SoC」를 가진 이 디지몬은 《재밍》과 《블로커》를 얻는다. 【서로의 턴 종료 시】이 디지몬의 진화원에서 「마빈 잭슨」 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
+ "BT15-087"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (assoc :card/play-cost 4)))
+  "ko" (fn [card]
+         (assoc card
+                :card/effect
+                "【시큐리티】이 카드를 코스트를 지불하지 않고 등장시킨다. 【자신의 턴 개시 시】메모리가 2 이하라면, 3으로 한다. 【메인】특징으로 「X항체」/「디지대」를 가진 자신의 디지몬 1마리에게 《마인드 링크》(이 테이머를 진화원에 테이머 카드가 없는 디지몬의 진화원 아래에 놓는다)."
+                :card/inherited-effect
+                "【서로의 턴】특징으로 「X항체」/「디지대」를 가진 이 디지몬은 《연계》와 《재기동》을 얻는다. 【서로의 턴 종료 시】이 디지몬의 진화원에서 「서월령」 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
  "BT15-096"
  {"en" (fn [card]
          (-> card
@@ -4078,7 +4251,13 @@
  "BT16-026"
  {"en" (fn [card]
          (assoc card
-                :card/rarity "SR"))}
+                :card/rarity "SR"))
+  "ko" (fn [card]
+         (assoc card
+                :card/effect
+                "【진화】「토우몬」/「쥬드몬」 코스트 3［패］【카운터】《블래스트 진화》(자신의 디지몬을 이 카드로 코스트를 지불하지 않고 진화시킬 수 있다) 【등장 시】【진화 시】상대의 디지몬 1마리를 《퇴화 2》. 그 후, 상대의 턴 종료까지 진화원 매수가 1장 이하의 상대의 디지몬 전부는 레스트할 수 없다. 【어택 시】진화원 매수가 1장 이하의 상대의 디지몬 1마리를 소멸시킨다."
+                :card/inherited-effect
+                "《오버플로우 《-4》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -4)"))}
  "BT16-027"
  {"ko" (fn [{{:image/keys [source]} :card/image :as card}]
          (cond-> card
@@ -4155,6 +4334,28 @@
  "BT16-082"
  {"en" (fn [card]
          (assoc card :card/form "Rookie"))}
+ "BT16-086"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (assoc :card/play-cost 4)))
+  "ko" (fn [card]
+         (assoc card
+                :card/effect
+                "【시큐리티】이 카드를 코스트를 지불하지 않고 등장시킨다. 【자신의 턴 개시 시】메모리가 2 이하라면, 3으로 한다. 【메인】「펄스몬」이 기술되어 있는 자신의 디지몬 1마리에게 《마인드 링크》(이 테이머를 진화원에 테이머 카드가 없는 디지몬의 진화원 아래에 놓는다). 〈룰〉명칭: 「레온 알렉산더」로도 취급한다."
+                :card/inherited-effect
+                "【서로의 턴】「펄스몬」이 기술되어 있는 이 디지몬은 《블로커》와 《방벽》을 얻는다. 【서로의 턴 종료 시】이 디지몬의 진화원에서 「해커 저지」 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
+ "BT16-096"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/inherited-effect)
+                  (assoc :card/security-effect
+                         "【安防】翻开我方卡组最上方的3张卡牌。将其中1张拥有“D-旅团”/“数码部队”特征的卡牌加入手牌。剩余的卡牌放回到卡组最上方。此后,将此卡牌置于战斗区。")))}
+ "BT16-099"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/inherited-effect)
+                  (assoc :card/security-effect
+                         "【安防】翻开我方卡组最上方的3张卡牌。将其中1张拥有“SoC”特征的卡牌加入手牌。剩余的卡牌放回到卡组最下方。若通过此效果加入了手牌,则丢弃我方的1张手牌。此后,将此卡牌置于战斗区。")))}
  "BT16-101"
  {"ko" (fn [card]
          (update card :card/effect
@@ -4349,16 +4550,19 @@
                   :color/index 2
                   :color/color :green}]))
   "ko" (fn [card]
-         (assoc card :card/color
-                [{:color/id "color/BT17-077_index0"
-                  :color/index 0
-                  :color/color :white}
-                 {:color/id "color/BT17-077_index1"
-                  :color/index 1
-                  :color/color :blue}
-                 {:color/id "color/BT17-077_index2"
-                  :color/index 2
-                  :color/color :green}]))}
+         (-> card
+             (assoc :card/color
+                    [{:color/id "color/BT17-077_index0"
+                      :color/index 0
+                      :color/color :white}
+                     {:color/id "color/BT17-077_index1"
+                      :color/index 1
+                      :color/color :blue}
+                     {:color/id "color/BT17-077_index2"
+                      :color/index 2
+                      :color/color :green}]
+                    :card/inherited-effect
+                    "《오버플로우 《-5》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -5)")))}
  "BT17-078"
  {"ko" (fn [{:card/keys [effect type] :as card}]
          (cond-> card
@@ -4378,6 +4582,12 @@
                  {:color/id "color/BT17-089_index1"
                   :color/index 1
                   :color/color :yellow}]))}
+ "BT17-090"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/inherited-effect)
+                  (assoc :card/security-effect
+                         "【安防】不支付费用登场此卡牌。")))}
  "BT17-094"
  {"ja" (fn [{:card/keys [security-effect] :as card}]
          (cond-> card
@@ -4407,7 +4617,12 @@
          (cond-> card
            (not security-effect)
            (assoc :card/security-effect
-                  "【セキュリティ】自分のデッキの上から3枚オープンする。その中の「パルスモン」の記述があるカード1枚を手札に加える。残りはデッキの下に戻す。その後、このカードをバトルエリアに置く。")))}
+                  "【セキュリティ】自分のデッキの上から3枚オープンする。その中の「パルスモン」の記述があるカード1枚を手札に加える。残りはデッキの下に戻す。その後、このカードをバトルエリアに置く。")))
+  "zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/inherited-effect)
+                  (assoc :card/security-effect
+                         "【安防】翻开我方卡组最上方的3张卡牌。将其中1张记述有“脉冲兽”的卡牌加入手牌。剩余的卡牌放回到卡组最下方。此后,此卡牌置于战斗区。")))}
  "BT17-099"
  {"ja" (fn [{:card/keys [security-effect] :as card}]
          (cond-> card
@@ -4515,7 +4730,9 @@
                   :color/color :black}
                  {:color/id    "color/BT18-071_index1"
                   :color/index 1
-                  :color/color :yellow}]))}
+                  :color/color :yellow}]
+                :card/inherited-effect
+                "《오버플로우 《-4》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -4)"))}
  "BT18-072"
  {"en" (fn [card]
          (assoc card :card/category :digimon))
@@ -4671,11 +4888,17 @@
            (= parallel-id 3)
            (assoc :card/block-icon 5)))
   "zh-Hans" (fn [{{:image/keys [source]} :card/image
-                 :as card}]
+                  :as card}]
               (cond-> card
                 (= source
                    (java.net.URI. "https://source.windoent.com/dtcg/Picture/1763702092787BT19-037_ST22.png"))
-                (assoc :card/block-icon 5)))}
+                (assoc :card/block-icon 5)))
+  "ko" (fn [{{:image/keys [source]} :card/image
+             :as card}]
+         (cond-> card
+           (= source
+              (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/241/053/19025100e4ad51b897b8d96958db57a2.png"))
+           (assoc :card/block-icon 5)))}
  "BT19-065"
  {"ko" (fn [card]
          (update card :card/effect
@@ -4707,11 +4930,14 @@
            (assoc :card/inherited-effect
                   "＜Overflow (-5)＞ (As this card moves from the field or under a card to an area other than those, lose 5 memory.)")))
   "ko" (fn [card]
-         (update card :card/effect
-                 (fn [s]
-                   (cond->> s
-                     (not (string/starts-with? s "【진화】"))
-                     (str "【진화】명칭에 「베르제브몬」을 포함하는 Lv.6 : 코스트 4\n")))))}
+         (-> card
+             (update :card/effect
+                     (fn [s]
+                       (cond->> s
+                         (not (string/starts-with? s "【진화】"))
+                         (str "【진화】명칭에 「베르제브몬」을 포함하는 Lv.6 : 코스트 4\n"))))
+             (assoc :card/inherited-effect
+                    "《오버플로우 《-5》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -5)")))}
  "BT19-077"
  {"ja" (fn [card]
          (update-in card [:card/image :image/source]
@@ -4837,9 +5063,29 @@
                  {:color/id    "color/BT20-048_index1"
                   :color/index 1
                   :color/color :yellow}]))}
+ "BT20-052"
+ {"ko" (fn [card]
+         (-> card
+             (assoc :card/color
+                    [{:color/id    "color/BT20-052_index0"
+                      :color/index 0
+                      :color/color :black}
+                     {:color/id    "color/BT20-052_index1"
+                      :color/index 1
+                      :color/color :blue}])))}
  "BT20-055"
  {"en" (fn [card]
          (assoc card :card/play-cost 11))}
+ "BT20-056"
+ {"ko" (fn [card]
+         (-> card
+             (assoc :card/color
+                    [{:color/id    "color/BT20-056_index0"
+                      :color/index 0
+                      :color/color :black}
+                     {:color/id    "color/BT20-056_index1"
+                      :color/index 1
+                      :color/color :yellow}])))}
  "BT20-060"
  {"zh-Hans" (fn [{{:image/keys [source]} :card/image :as card}]
               (cond-> card
@@ -4870,6 +5116,10 @@
                  {:color/id    "color/BT20-064_index1"
                   :color/index 1
                   :color/color :red}]))}
+ "BT20-069"
+ {"zh-Hans" (fn [card]
+              (-> card
+                  (assoc :card/play-cost 5)))}
  "BT20-070"
  {"zh-Hans" (fn [card]
               (assoc card :card/rarity "C"))
@@ -4901,6 +5151,16 @@
            (not effect)
            (assoc :card/effect
                   "≪エグゼキュート≫\n【消滅時】自分のトラッシュから、特徴に「ゴースト型」を持つLv.4以下のデジモンカード1枚をコストを支払わずに登場できる。")))}
+ "BT20-075"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT20-075_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT20-075_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT20-077"
  {"ko" (fn [card]
          (assoc card
@@ -5006,6 +5266,20 @@
                                 (cond-> digivolve
                                   (= index 1)
                                   (assoc :digivolve/category :tamer))))))))}
+ "BT21-016"
+ {"ko" (fn [card]
+         (update card
+                 :card/effect
+                 (fn [s]
+                   (some-> s
+                           (string/replace "〈룰〉명칭: 「샤우트몬」으로도 취급한다. "
+                                           "")
+                           (str ".\n〈룰〉명칭: 「샤우트몬」으로도 취급한다.")))))}
+ "BT21-018"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "슈퍼/어플몬"
+                :card/attribute "소셜"))}
  "BT21-029"
  {"en" (fn [card]
          (assoc card :card/play-cost 12))}
@@ -5019,6 +5293,79 @@
                  {:color/id    "color/BT21-032_index1"
                   :color/index 1
                   :color/color :red}]))}
+ "BT21-035"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-035_index0"
+                  :color/index 0
+                  :color/color :blue}
+                 {:color/id    "color/BT21-035_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-040"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-040_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT21-040_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-042"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-042_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT21-042_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-044"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-044_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT21-044_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-045"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-045_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT21-045_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-046"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-046_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT21-046_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT21-052"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-052_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT21-052_index1"
+                  :color/index 1
+                  :color/color :red}
+                 {:color/id    "color/BT21-052_index2"
+                  :color/index 2
+                  :color/color :blue}]))}
  "BT21-060"
  {"ja" (fn [card]
          (assoc card
@@ -5027,18 +5374,193 @@
   "zh-Hans" (fn [card]
               (assoc card :card/inherited-effect
                      "【对方的回合】[每回合1次]当对方的数码宝贝进行攻击时,可从此数码宝贝的进化源中,将2张“贝姆兽”放回到卡组最下方,并结束该次攻击。"))}
+ "BT21-063"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-063_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-063_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-064"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-064_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-064_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT21-066"
  {"zh-Hans" (fn [card]
               (update card :card/effect
                       (fn [s]
                         (-> s
                             (string/replace "【≪数码合体-2≫1张记述有《保存》的数码宝贝卡牌】"
-                                            "≪数码合体-2≫1张记述有《保存》的数码宝贝卡牌")))))}
+                                            "≪数码合体-2≫1张记述有《保存》的数码宝贝卡牌")))))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-066_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-066_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-068"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-068_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-068_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-069"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-069_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-069_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-071"
+ {"zh-Hans" (fn [{:card/keys [inherited-effect] :as card}]
+              (cond-> card
+                (nil? inherited-effect)
+                (assoc :card/inherited-effect
+                       "〈链接〉特征“应用兽”:费用2（从手牌/战斗区中,将此卡牌以横向状态插入战斗区中指定的数码宝贝中）\nDP+3000\n\n【链接时】《抽2张卡》,并丢弃我方的2张手牌。")))}
+ "BT21-072"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-072_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-072_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-073"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-073_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-073_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "BT21-074"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-074_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-074_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "BT21-075"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-075_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-075_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-076"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-076_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-076_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-077"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-077_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-077_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-079"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-079_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-079_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT21-081"
  {"en" (fn [card]
          (-> card
              (dissoc :card/digivolution-requirements)
              (assoc :card/play-cost 3)))}
+ "BT21-085"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-085_index0"
+                  :color/index 0
+                  :color/color :blue}
+                 {:color/id    "color/BT21-085_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-086"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-086_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT21-086_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-088"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-088_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-088_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-089"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-089_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT21-089_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT21-096"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT21-096_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT21-096_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT21-098"
  {"ja" (fn [card]
          (-> card
@@ -5051,6 +5573,9 @@
  "BT21-101"
  {"ko" (fn [card]
          (assoc card
+                :card/form "신/어플몬"
+                :card/attribute "갓"
+                :card/type "창조"
                 :card/color
                 [{:color/id    "color/BT21-101_index0"
                   :color/index 0
@@ -5061,6 +5586,42 @@
  "BT22-001"
  {"en" (fn [card]
          (dissoc card :card/dp))}
+ "BT22-003"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "어플몬"
+                :card/attribute "엔터테인먼트"))}
+ "BT22-007"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "이터"))}
+ "BT22-009"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "슈퍼/어플몬"
+                :card/attribute "엔터테인먼트"
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 2(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다) 【링크 시】DP 4000 이하의 상대의 디지몬 1마리를 소멸시킨다."))}
+ "BT22-015"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-015_index0"
+                  :color/index 0
+                  :color/color :red}
+                 {:color/id    "color/BT22-015_index1"
+                  :color/index 1
+                  :color/color :white}
+                 {:color/id    "color/BT22-015_index2"
+                  :color/index 2
+                  :color/color :blue}]))}
+ "BT22-016"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "스탠다드/어플몬"
+                :card/attribute "내비"
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 1(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다) \n「링크 시」 상대의 디지몬 1마리의 진화원을 선택하여 1장 파기한다."))}
  "BT22-025"
  {"en" (fn [{:card/keys [inherited-effect] :as card}]
          (cond-> card
@@ -5076,6 +5637,85 @@
                      (string/replace s
                                      "[When Attacking] By placing 1"
                                      "[When Attacking] [Once Per Turn] By placing 1")))))}
+ "BT22-030"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "스탠다드/어플몬"
+                :card/attribute "엔터테인먼트"
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 1(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다) \n「어택 시」〈턴 1회〉턴 종료까지 상대의 디지몬 1마리를 DP -2000."))}
+ "BT22-033"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "슈퍼/어플몬"
+                :card/attribute "엔터테인먼트"
+                :card/color
+                [{:color/id    "color/BT22-033_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT22-033_index1"
+                  :color/index 1
+                  :color/color :blue}]
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 2(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다) \n【어택 시】자신의 패에서 특징 『어플몬」을 가진 Lv3의 디지몬 카드 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
+ "BT22-035"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "얼티미트/어플몬"
+                :card/attribute "엔터테인먼트"
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 3(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다)\n【링크 시】턴 종료까지 상대의 디지몬 1마리를 특징 「어플몬」을 가진 자신의 디지몬 1마리마다 DP-4000."))}
+ "BT22-039"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "신/어플몬"
+                :card/attribute "갓"))}
+ "BT22-043"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-043_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT22-043_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-044"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-044_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT22-044_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT22-046"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-046_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT22-046_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-048"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-048_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT22-048_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT22-050"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "슈퍼/어플몬"
+                :card/attribute "툴"
+                :card/inherited-effect "〈링크〉특징 「어플몬」: 코스트 2(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다)\n【링크 시】상대의 디지몬 1마리를 레스트시킨다."))}
  "BT22-052"
  {"en" (fn [{:card/keys [inherited-effect] :as card}]
          (cond-> card
@@ -5085,13 +5725,76 @@
  "BT22-054"
  {"en" (fn [card]
          (assoc card :card/effect
-                "[Digivolve] Lv.2 w/[CS] trait: Cost 0\n[Your Turn] [Once Per Turn] When effects place Digimon cards with the [CS] trait in this Digimon's digivolution cards, 1 of your opponent's Digimon gets -3000 DP for the turn."))}
+                "[Digivolve] Lv.2 w/[CS] trait: Cost 0\n[Your Turn] [Once Per Turn] When effects place Digimon cards with the [CS] trait in this Digimon's digivolution cards, 1 of your opponent's Digimon gets -3000 DP for the turn."))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-054_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-054_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-055"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "스탠다드/어플몬"
+                :card/attribute "툴"
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 1(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다) \n《블로커》(이 디지몬은 블록 타이밍에 블록할 수 있다)"))}
+ "BT22-056"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-056_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-056_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-058"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "슈퍼/어플몬"
+                :card/attribute "엔터테인먼트"
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 2(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다) \n【링크 시】상대의 디지몬 1마리를 《퇴화 1》."))}
+ "BT22-062"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-062_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-062_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT22-063"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-063_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-063_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
  "BT22-064"
  {"ja" (fn [{:card/keys [effect] :as card}]
          (cond-> card
            (not effect)
            (assoc :card/effect
                   "【進化】「インフェルモン」/特徴に「CS」を持つLv.5:コスト3\n≪連携≫\n【進化時】【アタック時】「ディアボロモン」（デジモン・14コスト・Lv.6・白・究極体・不明・種族不明・DP3000）トークン1体をコストを支払わずに登場できる。\n【お互いのターン】［ターンに1回］特徴に「種族不明」を持つ他の自分のデジモンが登場したとき、最も登場コストの低い相手のデジモン1体を消滅させる。")))}
+ "BT22-065"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-065_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-065_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
  "BT22-066"
  {"en" (fn [{{:image/keys [source]} :card/image
              :card/keys [inherited-effect] :as card}]
@@ -5106,10 +5809,78 @@
               (cond-> card
                 (= source
                    (java.net.URI. "https://source.windoent.com/dtcg/Picture/1751596865350BT22-066.png"))
-                (assoc :card/block-icon 5)))}
+                (assoc :card/block-icon 5)))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-066_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-066_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT22-067"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-067_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-067_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT22-068"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-068_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-068_index1"
+                  :color/index 1
+                  :color/color :green}]))}
  "BT22-069"
  {"en" (fn [card]
-         (assoc card :card/rarity "R"))}
+         (assoc card :card/rarity "R"))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-069_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-069_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT22-070"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-070_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-070_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT22-071"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-071_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-071_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT22-072"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-072_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-072_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
  "BT22-073"
  {"ja" (fn [{:card/keys [effect inherited-effect] :as card}]
          (cond-> card
@@ -5123,7 +5894,60 @@
               (cond-> card
                 (not inherited-effect)
                 (assoc :card/inherited-effect
-                       "【お互いのターン】［ターンに1回］特徴に「ナイトクロウ」/「ライトファング」/「銀河型」を持つこのデジモンが消滅するとき、このデジモンの進化元から、Lv.の同じカード2枚を破棄することで、消滅しない。")))}
+                       "【お互いのターン】［ターンに1回］特徴に「ナイトクロウ」/「ライトファング」/「銀河型」を持つこのデジモンが消滅するとき、このデジモンの進化元から、Lv.の同じカード2枚を破棄することで、消滅しない。")))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-073_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-073_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT22-074"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-074_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-074_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT22-075"
+ {"ko" (fn [card]
+         (assoc card
+                :card/form "얼티미트/어플몬"
+                :card/attribute "불"
+                :card/color
+                [{:color/id    "color/BT22-075_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-075_index1"
+                  :color/index 1
+                  :color/color :green}]
+                :card/inherited-effect
+                "〈링크〉특징 「어플몬」: 코스트 3(패/배틀 에어리어에서 이 카드를 배틀 에어리어의 지정된 디지몬에 가로로 끼운다)\n《스케이프고트》(이 디지몬이 자신의 효과 이외로 소멸할 때, 다른 자신의 디지몬 1마리를 소멸시키는 것으로, 소멸하지 않는다)"))}
+ "BT22-076"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-076_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-076_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-077"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-077_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-077_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
  "BT22-078"
  {"en" (fn [card]
          (update card
@@ -5131,11 +5955,64 @@
                  (fn [s]
                    (cond-> s
                      (not (string/includes? s "Assembly"))
-                     (str "\n[Assembly -6] 5 [Flame] trait Digimon cards w/different card numbers\nWhen this would be played, by placing the specified cards from the trash under it, reduce the play cost.")))))}
+                     (str "\n[Assembly -6] 5 [Flame] trait Digimon cards w/different card numbers\nWhen this would be played, by placing the specified cards from the trash under it, reduce the play cost.")))))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-078_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-078_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT22-079"
+ {"ko" (fn [card]
+         (assoc card :card/form "이터"))}
+ "BT22-080"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/play-cost 6))
+  "ko" (fn [card]
+         (assoc card :card/form "이터"))}
+ "BT22-081"
+ {"ko" (fn [card]
+         (assoc card :card/form "이터"))}
+ "BT22-082"
+ {"ko" (fn [card]
+         (assoc card :card/form "이터"))}
  "BT22-093"
  {"zh-Hans" (fn [card]
               (-> card
                   (assoc :card/play-cost 4)))}
+ "BT22-099"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-099_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-099_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-101"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-101_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT22-101_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT22-102"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT22-102_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT22-102_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
  "BT22-TOKEN"
  {"ja" (fn [card]
          (-> card
@@ -5146,15 +6023,31 @@
              (dissoc :card/rarity)))
   "zh-Hans" (fn [card]
               (-> card
-                  (dissoc :card/rarity)))}
+                  (dissoc :card/rarity)))
+  "ko" (fn [card]
+         (-> card
+             (dissoc :card/rarity)))}
  "BT23-032"
  {"zh-Hans" (fn [card]
-              (assoc card :card/level 5))}
+              (assoc card :card/level 5))
+  "ko" (fn [card]
+         (assoc card
+                :card/inherited-effect
+                "【서로의 턴】[턴 1회]이 디지몬이 자신의 효과 이외로 배틀 에어리어를 벗어날 때, 이 디지몬의 진화원에서, Lv.4 이하의, 특징 「CS」를 가지거나 옐로/블랙인 디지몬 카드 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
  "BT23-037"
  {"en" (fn [{:card/keys [parallel-id] :as card}]
          (cond-> card
            (= parallel-id 0)
-           (assoc :card/block-icon 5)))}
+           (assoc :card/block-icon 5)))
+  "ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT23-037_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT23-037_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
  "BT23-043"
  {"en" (fn [{:card/keys [parallel-id] :as card}]
          (cond-> card
@@ -5174,13 +6067,23 @@
                (= parallel-id 1))
            (assoc :card/block-icon 5)))
   "zh-Hans" (fn [{{:image/keys [source]} :card/image
-                  :as card}]
+                 :as card}]
               (cond-> card
                 (or (= source
                        (java.net.URI. "https://source.windoent.com/dtcg/Picture/1759213349873BT23-045.png"))
                     (= source
                        (java.net.URI. "https://source.windoent.com/dtcg/Picture/1759213349873BT23-045_P.png")))
                 (assoc :card/block-icon 5)))}
+ "BT23-048"
+ {"ko" (fn [card]
+         (assoc card
+                :card/color
+                [{:color/id    "color/BT23-048_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT23-048_index1"
+                  :color/index 1
+                  :color/color :red}]))}
  "BT23-065"
  {"en" (fn [{{:image/keys [source]} :card/image :as card}]
          (cond-> card
@@ -5195,14 +6098,30 @@
            (assoc :card/block-icon 5)))}
  "BT23-077"
  {"en" (fn [card]
-         (assoc card :card/attribute "Data"))}
+         (assoc card :card/attribute "Data"))
+  "ko" (fn [card]
+         (assoc card :card/attribute "데이터종"))}
  "BT23-101"
  {"zh-Hans" (fn [{{:image/keys [source]} :card/image
-                  :as card}]
+                 :as card}]
               (cond-> card
                 (= source
                    (java.net.URI. "https://source.windoent.com/dtcg/Picture/1759213349890BT23-101_P2.png"))
-                (assoc :card/block-icon 5)))}
+                (assoc :card/block-icon 5)))
+  "ko" (fn [{{:image/keys [source]} :card/image
+            :as card}]
+         (-> card
+             (assoc :card/color
+                    [{:color/id    "color/BT23-101_index0"
+                      :color/index 0
+                      :color/color :green}
+                     {:color/id    "color/BT23-101_index1"
+                      :color/index 1
+                      :color/color :yellow}])
+             (cond-> #__
+               (= source
+                  (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/858/052/524d0ee2b5c6b828a8cc6b2234bee0b6.png"))
+               (assoc :card/block-icon 5))))}
  "BT23-TOKEN"
  {"ja" (fn [card]
          (-> card
@@ -5213,6 +6132,265 @@
              (dissoc :card/rarity)))
   "zh-Hans" (fn [card]
               (dissoc card :card/rarity))}
+ "BT24-001"
+ {"ko" (fn [card]
+         (assoc card :card/type "렛서형/리버레이터"))}
+ "BT24-002"
+ {"ko" (fn [card]
+         (assoc card :card/type "렛서형/일리아스/TS"))}
+ "BT24-003"
+ {"ko" (fn [card]
+         (assoc card :card/type "렛서형/일리아스/TS"))}
+ "BT24-004"
+ {"ko" (fn [card]
+         (assoc card :card/type "렛서형/일리아스/TS"))}
+ "BT24-005"
+ {"ko" (fn [card]
+         (assoc card :card/type "렛서형/X항체/디지대/시커즈"))}
+ "BT24-007"
+ {"ko" (fn [card]
+         (assoc card :card/type "렛서형/타이탄족/TS"))}
+ "BT24-008"
+ {"ko" (fn [card]
+         (assoc card :card/type "파충류형/리버레이터"))}
+ "BT24-009"
+ {"ko" (fn [card]
+         (assoc card :card/type "귀인형/타이탄족/TS"))}
+ "BT24-010"
+ {"ko" (fn [card]
+         (assoc card :card/type "공룡형/타이탄족/TS"))}
+ "BT24-011"
+ {"ko" (fn [card]
+         (assoc card :card/type "용인형/일리아스/TS"))}
+ "BT24-012"
+ {"ko" (fn [card]
+         (assoc card :card/type "파충류형/리버레이터"))}
+ "BT24-013"
+ {"ko" (fn [card]
+         (assoc card :card/type "귀인형/타이탄족/TS"))}
+ "BT24-014"
+ {"ko" (fn [card]
+         (assoc card :card/type "신인형/일리아스/TS"))}
+ "BT24-015"
+ {"ko" (fn [card]
+         (assoc card :card/type "사이보그형/타이탄족/TS"))}
+ "BT24-016"
+ {"ko" (fn [card]
+         (assoc card :card/type "리버레이터/용인형"))}
+ "BT24-017"
+ {"ko" (fn [card]
+         (assoc card :card/type "리버레이터/용인형"))}
+ "BT24-018"
+ {"ko" (fn [card]
+         (assoc card :card/type "리버레이터/용인형"))}
+ "BT24-019"
+ {"ko" (fn [card]
+         (assoc card :card/type "사이보그형/일리아스/TS"))}
+ "BT24-020"
+ {"ko" (fn [card]
+         (assoc card :card/type "바다짐승형/일리아스/ADAMAS/TS"))}
+ "BT24-021"
+ {"ko" (fn [card]
+         (assoc card :card/type "귀인형/타이탄족/TS"))}
+ "BT24-022"
+ {"ko" (fn [card]
+         (assoc card :card/type "바다짐승형/일리아스/TS"))}
+ "BT24-023"
+ {"ko" (fn [card]
+         (assoc card :card/type "수생형/타이탄족/TS"))}
+ "BT24-024"
+ {"ko" (fn [card]
+         (assoc card :card/type "수생형/일리아스/TS"))}
+ "BT24-025"
+ {"ko" (fn [card]
+         (assoc card :card/type "연체형/일리아스/TS"))}
+ "BT24-026"
+ {"ko" (fn [card]
+         (assoc card :card/type "빙설형/타이탄족/TS"))}
+ "BT24-027"
+ {"ko" (fn [card]
+         (assoc card :card/type "요정형/타이탄족/TS"))}
+ "BT24-028"
+ {"ko" (fn [card]
+         (assoc card :card/type "수생수인형/타이탄족/TS"))}
+ "BT24-029"
+ {"ko" (fn [card]
+         (assoc card :card/type "수생포유류형/일리아스/TS"))}
+ "BT24-030"
+ {"ko" (fn [card]
+         (assoc card :card/type "신인형/올림포스 12신/일리아스/TS"))}
+ "BT24-031"
+ {"ko" (fn [card]
+         (assoc card :card/type "포유류형/일리아스/TS"))}
+ "BT24-032"
+ {"ko" (fn [card]
+         (assoc card :card/type "경보/리바이어던"))}
+ "BT24-033"
+ {"ko" (fn [card]
+         (assoc card :card/type "포유류형/일리아스/TS"))}
+ "BT24-034"
+ {"ko" (fn [card]
+         (assoc card :card/type "신인형/일리아스/TS"))}
+ "BT24-035"
+ {"ko" (fn [card]
+         (assoc card :card/type "성수형/일리아스/TS"))}
+ "BT24-037"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "수인형/일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-037_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT24-037_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT24-039"
+ {"ko" (fn [card]
+         (assoc card :card/type "요정형/일리아스/TS"))}
+ "BT24-040"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "신인형/올림포스 12신/일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-040_index0"
+                  :color/index 0
+                  :color/color :yellow}
+                 {:color/id    "color/BT24-040_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-041"
+ {"ko" (fn [card]
+         (assoc card :card/type "신인형/올림포스 12신/일리아스/TS"))}
+ "BT24-042"
+ {"ko" (fn [card]
+         (assoc card :card/type "귀인형/타이탄족/TS"))}
+ "BT24-043"
+ {"ko" (fn [card]
+         (assoc card :card/type "성수형/일리아스/TS"))}
+ "BT24-045"
+ {"ko" (fn [card]
+         (assoc card :card/type "귀인형/타이탄족/TS"))}
+ "BT24-046"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "짐승형/일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-046_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT24-046_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-049"
+ {"ko" (fn [card]
+         (assoc card :card/type "거조형/타이탄족/TS"))}
+ "BT24-050"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "수인형/일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-050_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT24-050_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-051"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "신인형/올림포스 12신/일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-051_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT24-051_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-052"
+ {"ko" (fn [card]
+         (assoc card :card/type "종족불명/X항체"))}
+ "BT24-053"
+ {"ko" (fn [card]
+         (assoc card :card/type "보안"))}
+ "BT24-054"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "짐승형/X항체/디지대/시커즈"
+                :card/color
+                [{:color/id    "color/BT24-054_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT24-054_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT24-055"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "수룡형/X항체/디지대/시커즈"
+                :card/color
+                [{:color/id    "color/BT24-055_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT24-055_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT24-058"
+ {"ko" (fn [card]
+         (assoc card :card/type "머신형/일리아스/TS"))}
+ "BT24-059"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "사이보그형/타이탄족/TS"
+                :card/color
+                [{:color/id    "color/BT24-059_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT24-059_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-060"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "수룡형/X항체/디지대/시커즈"
+                :card/color
+                [{:color/id    "color/BT24-060_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT24-060_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT24-061"
+ {"ko" (fn [card]
+         (assoc card :card/type "우주인형/일리아스/TS"))}
+ "BT24-062"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "머신형/일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-062_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT24-062_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-063"
+ {"ko" (fn [card]
+         (assoc card :card/type "머신형/일리아스/TS"))}
+ "BT24-064"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "수용형/X황체/디지대/시커즈"
+                :card/color
+                [{:color/id    "color/BT24-064_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/BT24-064_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "BT24-065"
+ {"ko" (fn [card]
+         (assoc card :card/type "종족불명/X항체"))}
  "BT24-071"
  {"ja"  (fn [card]
           (update card :card/digivolution-requirements
@@ -5227,7 +6405,32 @@
                              :digivolve/category :digimon
                              :digivolve/color #{:red :blue :yellow
                                                 :green :purple :black
-                                                :white}})))))}
+                                                :white}})))))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/BT24-071_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT24-071_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT24-072"
+ {"ko" (fn [card]
+         (assoc card :card/type "언데드형/타이탄족/TS"))}
+ "BT24-074"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "언데드형/타이탄족/TS"
+                :card/color
+                [{:color/id    "color/BT24-074_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT24-074_index1"
+                  :color/index 1
+                  :color/color :blue}]))}
+ "BT24-075"
+ {"ko" (fn [card]
+         (assoc card :card/type "언데드형/X항체/타이탄족/TS"))}
  "BT24-077"
  {"ja"  (fn [card]
           (update card :card/digivolution-requirements
@@ -5242,33 +6445,124 @@
                              :digivolve/category :digimon
                              :digivolve/color #{:red :blue :yellow
                                                 :green :purple :black
-                                                :white}})))))}
+                                                :white}})))))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/BT24-077_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT24-077_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT24-078"
+ {"ko" (fn [card]
+         (assoc card :card/type "마왕형/X항체/7대마왕"))}
  "BT24-079"
  {"ja" (fn [{{:image/keys [source]} :card/image
-             :as card}]
+            :as card}]
          (cond-> card
            (= source
               (java.net.URI. "https://digimoncard.com/images/cardlist/card/BT24-079.png"))
            (assoc :card/block-icon 5)))
   "en" (fn [{{:image/keys [source]} :card/image
-             :as card}]
+            :as card}]
          (cond-> card
            (= source
               (java.net.URI. "https://world.digimoncard.com/images/cardlist/card/BT24-079.png"))
            (assoc :card/block-icon 5)))
   "zh-Hans" (fn [{{:image/keys [source]} :card/image
-                  :as card}]
+                 :as card}]
               (cond-> card
                 (= source
                    (java.net.URI. "https://source.windoent.com/dtcg/Picture/1766737090966BT24-079.png"))
-                (assoc :card/block-icon 5)))}
+                (assoc :card/block-icon 5)))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/BT24-079_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/BT24-079_index1"
+                  :color/index 1
+                  :color/color :white}]))}
+ "BT24-080"
+ {"ko" (fn [card]
+         (assoc card :card/type "사룡형/4대용"))}
+ "BT24-081"
+ {"ko" (fn [card]
+         (-> card
+             (assoc :card/type "신인형/타이탄족/TS"
+                    :card/color
+                    [{:color/id    "color/BT24-081_index0"
+                      :color/index 0
+                      :color/color :purple}
+                     {:color/id    "color/BT24-081_index1"
+                      :color/index 1
+                      :color/color :green}])
+             (update :card/effect
+                     (fn [s]
+                       (string/replace s
+                                       " 〈룰〉특징: 유형 「귀인형」을 가진다. 【어셈블리 -6】 「타이타몬」×「스컬벌키몬」"
+                                       "\n【어셈블리 -6】 「타이타몬」×「스컬벌키몬」\n〈룰〉특징: 유형 「귀인형」을 가진다.")))))}
+ "BT24-085"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "ADAMAS/TS"
+                :card/color
+                [{:color/id    "color/BT24-085_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT24-085_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "BT24-087"
+ {"ko" (fn [card]
+         (assoc card :card/type "어플리 드라이버/어플몬"))}
+ "BT24-090"
+ {"ko" (fn [card]
+         (assoc card :card/type "일리아스/TS"))}
+ "BT24-093"
+ {"ko" (fn [card]
+         (assoc card :card/type "일리아스/TS"))}
+ "BT24-094"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "일리아스/TS"
+                :card/color
+                [{:color/id    "color/BT24-094_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/BT24-094_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "BT24-098"
+ {"ko" (fn [card]
+         (assoc card :card/type "타이탄족/TS"))}
  "BT24-101"
  {"ja" (fn [{{:image/keys [source]} :card/image
-             :as card}]
+            :as card}]
          (cond-> card
            (= source
               (java.net.URI. "https://digimoncard.com/images/cardlist/card/BT24-101_P2.png"))
-           (assoc :card/block-icon 5)))}
+           (assoc :card/block-icon 5)))
+  "ko" (fn [card]
+         (assoc card :card/type "신인형/올림포스 12신/일리아스/TS"))}
+ "BT24-102"
+ {"ko" (fn [card]
+         (assoc card :card/type "일리아스/TS"))}
+ "BT24_TOKEN"
+ {"ko" (fn [card]
+         (-> card
+             (dissoc :card/rarity)
+             (assoc :card/id "card/ko_BT24-TOKEN_P0"
+                    :card/number "BT24-TOKEN"
+                    :card/color
+                    [{:color/id "color/BT24-TOKEN_index0"
+                      :color/index 0
+                      :color/color :white}])
+             (assoc-in [:card/image :image/id]
+                       "image/ko/BT24-TOKEN_P0")
+             (assoc-in [:card/image :image/path]
+                       "/images/cards/ko/BT24-TOKEN.png")))}
  "BT24-TOKEN"
  {"en" (fn [card]
          (-> card
@@ -5290,6 +6584,91 @@
                         (cond->> s
                           (not (string/starts-with? s "【进化】"))
                           (str "【进化】拥有“TS”特征的Lv.4:费用3\n\n")))))}
+ "BT25-102"
+ {"zh-Hans" (fn [card]
+              (dissoc card :card/inherited-effect))}
+ "BT26-010"
+ {"zh-Hans" (fn [card]
+              (assoc card
+                     :card/inherited-effect
+                     "〈链接〉特征“应用兽”:费用3（从手牌/战斗区中,将此卡牌以横向状态插入战斗区中指定的数码宝贝中）DP+3000\n\n《进程》《贯通》"))}
+ "BT26-019"
+ {"zh-Hans" (fn [card]
+              (assoc card
+                     :card/inherited-effect
+                     "〈链接〉特征“应用兽”:费用3（从手牌/战斗区中,将此卡牌以横向状态插入战斗区中指定的数码宝贝中）\n【链接时】直到对方的回合结束为止，对方的1只数码宝贝/驯兽师无法转换为休息状态。"))}
+ "BT26-031"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-032"
+ {"en" (fn [card]
+         (assoc card
+                :card/form "Mega",
+                :card/attribute "Data",
+                :card/type "Shaman/Olympos XII/Iliad/TS"))
+  "zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-033"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-050"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-056"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-057"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-075"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-080"
+ {"zh-Hans" (fn [card]
+              (update-in card
+                         [:card/dual :card/effect]
+                         (fn [s]
+                           (cond-> s
+                             (not (string/includes? "【技艺进化】" s))
+                             (str "\n\n【技艺进化】（使用后,可以将我方的卡牌不支付费用进化成此卡牌以代替丢弃）")))))}
+ "BT26-085"
+ {"zh-Hans" (fn [card]
+              (dissoc card :card/form))}
  "BT26-097"
  {"en" (fn [card]
          (-> card
@@ -5320,6 +6699,39 @@
          (-> card
              (assoc :card/category :option)
              (dissoc :card/play-cost)))}
+ "BT26-104"
+ {"ja" (fn [card]
+         (assoc card
+                :card/security-effect
+                "【セキュリティ】このカードをコストを支払わず登場させる。"))
+  "en" (fn [card]
+         (-> card
+             (dissoc :card/inherited-effect)
+             (assoc :card/security-effect
+                    "[Security] Play this card without paying the cost.")))}
+ "BT27-070"
+ {"zh-Hans" (fn [card]
+              (assoc-in card [:card/dual :card/use-cost] 5))}
+ "BT27-085"
+ {"zh-Hans" (fn [card]
+              (assoc-in card [:card/dual :card/use-cost] 6))}
+ "BT27-TOKEN"
+ {"ja" (fn [card]
+         (-> card
+             (dissoc :card/rarity)
+             (assoc :card/category :digimon)))
+  "en" (fn [card]
+         (-> card
+             (dissoc :card/rarity)))
+  "zh-Hans" (fn [card]
+              (-> card
+                  (dissoc :card/rarity)))}
+ "ED01-01"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 6))}
+ "ED01-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 6))}
  "EX1-005"
  {"zh-Hans" (fn [card]
               (update card :card/effect
@@ -5468,7 +6880,7 @@
   "en" (fn [card]
          (assoc card :card/rarity "SR"))
   "ko" (fn [{{:image/keys [source]} :card/image
-             :as card}]
+            :as card}]
          (cond-> card
            (= source
               (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/117/043/9f82928b68b12e882a0456349aa924cd.png"))
@@ -5997,6 +7409,16 @@
                            (if (string/ends-with? source "EX5-034.png")
                              (.toURI (clojure.java.io/resource "images/malformed-cards/zh-Hans/EX5-034.png"))
                              source))))}
+ "EX5-048"
+ {"ko" (fn [card]
+         (-> card
+             (assoc :card/color
+                    [{:color/id    "color/EX5-048_index0"
+                      :color/index 0
+                      :color/color :black}
+                     {:color/id    "color/EX5-048_index1"
+                      :color/index 1
+                      :color/color :yellow}])))}
  "EX5-053"
  {"ko" (fn [card]
          (-> card
@@ -6196,10 +7618,12 @@
                       :color/color :green}
                      {:color/id    "color/EX6-035_index1"
                       :color/index 1
-                      :color/color :yellow}])))}
+                      :color/color :yellow}]
+                    :card/inherited-effect
+                    "《오버플로우 《-4》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -4)")))}
  "EX6-043"
  {"ko" (fn [{{:image/keys [source]} :card/image
-            :as card}]
+             :as card}]
          (cond-> card
            (or (= source
                   (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/944/042/13e8d7c21d3fe83cb8433bd6f376e910.png"))
@@ -6208,11 +7632,19 @@
            (assoc :card/block-icon 3)))}
  "EX6-054"
  {"ko" (fn [card]
-         (update card :card/effect
-                 (fn [s]
-                   (cond->> s
-                     (not (string/starts-with? s "【진화】"))
-                     (str "【진화】「루체몬」 코스트 6\n")))))}
+         (-> card
+             (update :card/effect
+                     (fn [s]
+                       (cond->> s
+                         (not (string/starts-with? s "【진화】"))
+                         (str "【진화】「루체몬」 코스트 6\n"))))
+             (assoc :card/color
+                    [{:color/id    "color/EX6-054_index0"
+                      :color/index 0
+                      :color/color :purple}
+                     {:color/id    "color/EX6-054_index1"
+                      :color/index 1
+                      :color/color :yellow}])))}
  "EX7-007"
  {"ko" (fn [card]
          (assoc card :card/attribute "바이러스종"))}
@@ -6276,7 +7708,13 @@
  {"en" (fn [card]
          (assoc card :card/category :digimon))
   "ko" (fn [card]
-         (assoc card :card/attribute "데이터종"))}
+         (-> card
+             (assoc :card/attribute "데이터종")
+             (update :card/effect
+                     (fn [s]
+                       (some-> s
+                               (string/replace "【S 어택+1】【빙장】【진화 시】상대 디지몬 진화원 선택해 4장 파기. 그 후 진화원 가진 상대 디지몬 없으면 상대 테이머 1명 덱 아래로.【상대의 턴】진화원 매수 이하 상대 디지몬 전부 레스트 불가."
+                                               "《S 어택 +1》《빙장》【진화 시】상대의 디지몬의 진화원을 선택하여 4장 파기한다. 그 후, 진화원을 가진 상대의 디지몬이 없다면, 상대의 테이머 1명을 덱 아래로 되돌린다. 【상대의 턴】이 디지몬의 진화원 매수 이하의 상대의 디지몬 전부는 레스트할 수 없다. 〈룰〉특징: 유형 「빙설형」을 가진다."))))))}
  "EX7-024"
  {"ko" (fn [card]
          (assoc card :card/attribute "바이러스종"))}
@@ -6463,11 +7901,17 @@
            (= parallel-id 2)
            (assoc :card/block-icon 5)))
   "zh-Hans" (fn [{{:image/keys [source]} :card/image
-                  :as card}]
+                 :as card}]
               (cond-> card
                 (= source
                    (java.net.URI. "https://source.windoent.com/dtcg/Picture/1763702092788EX8-037_ST22.png"))
-                (assoc :card/block-icon 5)))}
+                (assoc :card/block-icon 5)))
+  "ko" (fn [{{:image/keys [source]} :card/image
+            :as card}]
+         (cond-> card
+           (= source
+              (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/244/053/1f8bfe3325a0a46bf4827d3451547531.png"))
+           (assoc :card/block-icon 5)))}
  "EX8-044"
  {"en" (fn [card]
          (assoc card :card/inherited-effect
@@ -6531,9 +7975,33 @@
   "zh-Hans" (fn [card]
               (assoc card :card/inherited-effect
                      "《溢出<-4>》（若从区域或卡牌的下方,被送到除此以外的场所的场合,则内存值-4）\n【我方的回合】此数码宝贝的攻击对象不会被变更。"))}
+ "EX9-021"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX9-021_index0"
+                  :color/index 0
+                  :color/color :blue}
+                 {:color/id    "color/EX9-021_index1"
+                  :color/index 1
+                  :color/color :white}
+                 {:color/id    "color/EX9-021_index2"
+                  :color/index 2
+                  :color/color :red}]))}
  "EX9-033"
  {"en" (fn [card]
          (assoc card :card/play-cost 12))}
+ "EX9-045"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX9-045_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/EX9-045_index1"
+                  :color/index 1
+                  :color/color :yellow}
+                 {:color/id    "color/EX9-045_index2"
+                  :color/index 2
+                  :color/color :blue}]))}
  "EX9-047"
  {"en" (fn [card]
          (update card :card/effect
@@ -6579,7 +8047,15 @@
  "EX9-056"
  {"en" (fn [card]
          (assoc card :card/inherited-effect
-                "＜Overflow (-4)＞ (When this card would move from the battle area or under a card to another area, lose 4 memory.)"))}
+                "＜Overflow (-4)＞ (When this card would move from the battle area or under a card to another area, lose 4 memory.)"))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX9-056_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/EX9-056_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
  "EX9-058"
  {"en" (fn [card]
          (update card :card/effect
@@ -6609,6 +8085,11 @@
                    (cond->> s
                      (not (string/starts-with? s "[Digivolve]"))
                      (str "[Digivolve] Lv.3 w/[DM] trait: Cost 2\n")))))}
+ "EX9-062"
+ {"ko" (fn [card]
+         (assoc card
+                :card/effect
+                "【진화】특징 「DM」를 가진 Lv.4 : 코스트 3\n이 카드는 「키메라몬」의 어셈블리에서 LV4로도 취급한다\n【등장 시】【진화 시】이 디지몬의 뒷면의 진화원 1장마다 자신의 덱 위에서부터 1장 파기 한다. 그 후, 자신의 트래시에서 특징 「DM」를 가진 디지몬 카드 1장을 패로 되돌릴 수 있다.\n【소멸 시】자신의 트래시에서 특징 「DM」를 가진 LV.4 이하의 디지몬 카드 1장을 코스트를 지불하지 않고 등장시킬 수 있다."))}
  "EX9-064"
  {"ko" (fn [card]
          (assoc card :card/color
@@ -6626,7 +8107,15 @@
               (cond-> card
                 (= source
                    (java.net.URI. "https://source.windoent.com/dtcg/Picture/1749811023979EX9-065.png"))
-                (assoc :card/block-icon 5)))}
+                (assoc :card/block-icon 5)))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX9-065_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX9-065_index1"
+                  :color/index 1
+                  :color/color :green}]))}
  "EX9-073"
  {"en" (fn [card]
          (update card :card/effect
@@ -6641,6 +8130,18 @@
                    (cond-> s
                      (not (string/includes? s "Assembly"))
                      (str "\n[Assembly -7] 7 level 4 [DM] trait Digimon cards w/different names\nWhen this would be played, by placing the specified cards from the trash under it, reduce the play cost.")))))}
+ "EX10-011"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-011_index0"
+                  :color/index 0
+                  :color/color :red}
+                 {:color/id    "color/EX10-011_index1"
+                  :color/index 1
+                  :color/color :purple}
+                 {:color/id    "color/EX10-011_index2"
+                  :color/index 2
+                  :color/color :blue}]))}
  "EX10-012"
  {"en" (fn [{:card/keys [security-effect] :as card}]
          (cond-> card
@@ -6666,24 +8167,167 @@
            (nil? inherited-effect)
            (assoc :card/inherited-effect
                   "＜Overflow (-5)＞ (As this card moves from the field or under a card to an area other than those, lose 5 memory.)")))}
+ "EX10-030"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-030_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/EX10-030_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
  "EX10-035"
  {"en" (fn [{:card/keys [security-effect] :as card}]
          (cond-> card
            (nil? security-effect)
            (assoc :card/security-effect
                   "[Security] If this card was face-up, you may play 1 level 5 or lower card with [Dark Masters] in its text from your hand or trash without paying the cost.")))}
+ "EX10-041"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-041_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-041_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "EX10-042"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-042_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-042_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "EX10-045"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-045_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-045_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "EX10-047"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-047_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-047_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "EX10-050"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-050_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-050_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "EX10-051"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-051_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-051_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "EX10-052"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-052_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-052_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "EX10-053"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-053_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-053_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "EX10-054"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-054_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-054_index1"
+                  :color/index 1
+                  :color/color :green}]))}
+ "EX10-055"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-055_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-055_index1"
+                  :color/index 1
+                  :color/color :black}]))}
  "EX10-057"
  {"en" (fn [{:card/keys [security-effect] :as card}]
          (cond-> card
            (nil? security-effect)
            (assoc :card/security-effect
                   "[Security] If this card was face-up, you may play 1 level 5 or lower card with [Dark Masters] in its text from your hand or trash without paying the cost.")))}
+ "EX10-059"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-059_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-059_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "EX10-064"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-064_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-064_index1"
+                  :color/index 1
+                  :color/color :black}]))}
+ "EX10-071"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-071_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-071_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "EX10-073"
+ {"ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-073_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/EX10-073_index1"
+                  :color/index 1
+                  :color/color :white}]))}
  "EX10-074"
  {"en" (fn [{:card/keys [inherited-effect] :as card}]
          (cond-> card
            (nil? inherited-effect)
            (assoc :card/inherited-effect
-                  "＜Overflow (-4)＞ (As this card moves from the field or under a card to an area other than those, lose 4 memory.)")))}
+                  "＜Overflow (-4)＞ (As this card moves from the field or under a card to an area other than those, lose 4 memory.)")))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/EX10-074_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/EX10-074_index1"
+                  :color/index 1
+                  :color/color :black}]))}
  "EX11-001"
  {"zh-Hans" (fn [card]
               (assoc card :card/form "幼年期"))}
@@ -6880,11 +8524,19 @@
                      (str "【진화】특징 「DS」를 가진 Lv.5: 코스트 3\n")))))}
  "LM-042"
  {"ko" (fn [card]
-         (update card :card/effect
-                 (fn [s]
-                   (cond->> s
-                     (not (string/starts-with? s "【진화】"))
-                     (str "【진화】특징 「천사형」/「대천사형」 을 가진 Lv.5: 코스트 3\n")))))}
+         (-> card
+             (update :card/effect
+                     (fn [s]
+                       (cond->> s
+                         (not (string/starts-with? s "【진화】"))
+                         (str "【진화】특징 「천사형」/「대천사형」 을 가진 Lv.5: 코스트 3\n"))))
+             (assoc :card/color
+                    [{:color/id    "color/LM-042_index0"
+                      :color/index 0
+                      :color/color :green}
+                     {:color/id    "color/LM-042_index1"
+                      :color/index 1
+                      :color/color :yellow}])))}
  "LM-043"
  {"en" (fn [card]
          (assoc card :card/color
@@ -6909,7 +8561,11 @@
                                             "\n\n《溢出<-4>》（若从区域或卡牌的下方,被送到除此以外的场所的场合,则内存值-4）"
                                             "")))
                   (assoc :card/inherited-effect
-                         "《溢出<-4>》（若从区域或卡牌的下方,被送到除此以外的场所的场合,则内存值-4）")))}
+                         "《溢出<-4>》（若从区域或卡牌的下方,被送到除此以外的场所的场合,则内存值-4）")))
+  "ko" (fn [card]
+         (assoc card
+                :card/inherited-effect
+                "《오버플로우 《-4》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -4)"))}
  "LM-045"
  {"en" (fn [card]
          (dissoc card :card/form))}
@@ -6960,6 +8616,24 @@
  "RB1-032"
  {"en" (fn [card]
          (dissoc card :card/form))}
+ "SD01-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 3))}
+ "SD01-03"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 4))}
+ "SD01-04"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 5))}
+ "SD02-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 3))}
+ "SD02-03"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 4))}
+ "SD02-04"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 5))}
  "ST1-02"
  {"en" (fn [card]
          (assoc card
@@ -7320,6 +8994,9 @@
                                    "［ターンに1回］"))))
   "zh-Hans" (fn [card]
               (assoc card :card/rarity "SR"))}
+ "ST14-07"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/attribute "自由"))}
  "ST14-08"
  {"ko" (fn [card]
          (assoc card
@@ -7543,7 +9220,10 @@
                             (assoc :digivolve/cost 3)))
                         dr))))
   "en" (fn [card]
-         (assoc card :card/rarity "U"))}
+         (assoc card :card/rarity "U"))
+  "ko" (fn [card]
+         (-> card
+             (assoc :card/rarity "U")))}
  "ST20-10"
  {"ja" (fn [card]
          (update card :card/digivolution-requirements
@@ -7573,7 +9253,17 @@
                             (assoc :digivolve/cost 4)))
                         dr))))
   "en" (fn [card]
-         (assoc card :card/rarity "SR"))}
+         (assoc card :card/rarity "SR"))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/ST20-11_index0"
+                  :color/index 0
+                  :color/color :black}
+                 {:color/id    "color/ST20-11_index1"
+                  :color/index 1
+                  :color/color :red}]
+                :card/inherited-effect
+                "《오버플로우 《-4》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -4)"))}
  "ST21-01"
  {"en" (fn [card]
          (assoc card
@@ -7705,7 +9395,9 @@
                   :color/color :purple}
                  {:color/id    "color/ST21-11_index1"
                   :color/index 1
-                  :color/color :blue}]))}
+                  :color/color :blue}]
+                :card/inherited-effect
+                "《오버플로우 《-4》》(에어리어 또는 카드 아래에서부터, 그 이외의 장소로 보내질 경우, 메모리 -4)"))}
  "ST21-12"
  {"ko" (fn [card]
          (assoc card :card/type "어드벤처"))}
@@ -7729,6 +9421,13 @@
  "ST22-01"
  {"zh-Hans" (fn [card]
               (dissoc card :card/attribute))}
+ "ST22-02"
+ {"ko" (fn [{{:image/keys [source]} :card/image
+            :as card}]
+         (cond-> card
+           (= source
+              (java.net.URI. "https://digimoncard.co.kr/files/attach/images/139/225/053/29c22344ee3dd91db0f2c4b8aa4ae7bc.png"))
+           (assoc :card/block-icon 5)))}
  "ST22-06"
  {"ja" (fn [{:card/keys [effect] :as card}]
          (cond-> card
@@ -7761,6 +9460,28 @@
                 (assoc :card/id "card/zh-Hans_ST22-TOKEN01"
                        :card/parallel-id 0
                        :card/number "ST22-TOKEN01")))}
+ "ST22_TOKEN1"
+ {"ko" (fn [card]
+         (-> card
+             (dissoc :card/rarity)
+             (assoc :card/id "card/ko_ST22-TOKEN01"
+                    :card/parallel-id 0
+                    :card/number "ST22-TOKEN01"
+                    :card/color
+                    [{:color/id "color/ST22-TOKEN01_index0"
+                      :color/index 0
+                      :color/color :yellow}])))}
+ "ST22_TOKEN2"
+ {"ko" (fn [card]
+         (-> card
+             (dissoc :card/rarity)
+             (assoc :card/id "card/ko_ST22-TOKEN02"
+                    :card/parallel-id 0
+                    :card/number "ST22-TOKEN02"
+                    :card/color
+                    [{:color/id "color/ST22-TOKEN02_index0"
+                      :color/index 0
+                      :color/color :yellow}])))}
  "ST22-TOKEN01"
  {"ja" (fn [card]
          (-> card
@@ -7790,6 +9511,35 @@
  "ST24-07"
  {"zh-Hans" (fn [card]
               (dissoc card :card/play-cost))}
+ "ST25-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 3))}
+ "ST25-03"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 4))}
+ "ST25-04"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 5))}
+ "ST25-05"
+ {"ja"
+  "zh-Hans" (fn [card]
+              (assoc card :card/level 6))}
+ "ST26-02"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 3))}
+ "ST26-03"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 4))}
+ "ST26-04"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 5))}
+ "ST26-05"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/level 6))}
+ "AD1-005"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/inherited-effect
+                     "《溢出<-4>》（若从区域或卡牌的下方,被送到除此以外的场所的场合,则内存值-4）"))}
  "P-003"
  {"en" (fn [{:card/keys [parallel-id] :as card}]
          (cond-> card
@@ -7873,7 +9623,9 @@
                 :card/type "Unidentified"))}
  "P-018"
  {"zh-Hans" (fn [card]
-              (assoc card :card/dp 3000))}
+              (assoc card :card/dp 3000))
+  "ko" (fn [card]
+         (assoc card :card/form "성숙기"))}
  "P-021"
  {"zh-Hans" (fn [card]
               (assoc card :card/effect
@@ -8370,7 +10122,8 @@
                     "≪オーバーフロー《-4》≫（バトルエリアかカードの下から、それ以外の場所に送られる場合、メモリー-4）")))}
  "P-115"
  {"ko" (fn [card]
-         (assoc card :card/color
+         (assoc card
+                :card/color
                 [{:color/id "color/P-115_index0"
                   :color/index 0
                   :color/color :purple}
@@ -8908,7 +10661,13 @@
                                "【진화】 명칭에 「메탈그레이몬」을 포함하는 LV.5/특징 「어드벤처」를 가진 Lv.5: 코스트 3\n《S 어택 +1》 《블로커》\n【진화 시】 이 디지몬의 DP 이하의 상대의 디지몬 1마리를 소멸시킨다.\n【서로의 턴】 디지몬과 테이머의 색 1색마다 이 디지몬을 DP+1000.")))}
  "P-183"
  {"ko" (fn [{:card/keys [effect type] :as card}]
-         (cond-> card
+         (cond-> (assoc card :card/color
+                        [{:color/id    "color/P-183_index0"
+                          :color/index 0
+                          :color/color :black}
+                         {:color/id    "color/P-183_index1"
+                          :color/index 1
+                          :color/color :red}])
            (not type) (assoc :card/type "용인형/X항체")
            (not effect) (assoc :card/effect
                                "《재기동》 《블로커》\n【진화 시】 상대의 턴 종료까지 상대의 디지몬 1마리에게 「【자신의 메인 페이즈 개시 시】 이 디지몬으로 어택한다.」 의 효과를 준다. 그후, 이 다지모으로 어택할 수 있다.\n【서로의 턴】 {턴 1회} 어택의 대상이 변경되었을 때, 상대의 시큐리티 를 위에서부터 1장 파기한다.\n〈룰〉명칭: 「그레이몬」을 포함하는 것으로도 취급한다.")))}
@@ -8920,7 +10679,16 @@
                                "【진화】 명칭에 「도루그레몬」을 포함하는 Lv.5/특징 「SoC」를 가진 Lv.5: 코스트 3\n《충돌》《S 어택 +1》\n【진화 시】 상대의 턴 종료까지 이 디지몬을 DP +3000. 그 후, 이 디지몬의 진화원에 「키사카타 코우스케」가 있다면, 특징 「SoC」 를 가진 자신의 디지몬 전부를 액티브로 한다.")))}
  "P-185"
  {"ko" (fn [{:card/keys [effect type] :as card}]
-         (cond-> card
+         (cond-> (assoc card :card/color
+                        [{:color/id    "color/P-185_index0"
+                          :color/index 0
+                          :color/color :green}
+                         {:color/id    "color/P-185_index1"
+                          :color/index 1
+                          :color/color :red}
+                         {:color/id    "color/P-185_index2"
+                          :color/index 2
+                          :color/color :blue}])
            (not type) (assoc :card/type "용전사형")
            (not effect) (assoc :card/effect
                                "【진화】 특징 「하이브리드체」를 가진 카드가 아래에 5장 있는 「우정훈」: 코스트 4\n《블로커》\n【진화 시】 이 디지몬의 DP 이하의 상대의 디지몬 1마리를 소멸시킨다.\n【서로의 턴】 이 디지몬의 진화원의 색 1색마다 이 디지몬을 DP+1000.\n【자신의 턴 종료 시】 {턴 1회} 이 디지몬을 액티브로 한다.")))}
@@ -8932,7 +10700,13 @@
                                "【진화】 명칭에 「메가로그라우모」을 포함하는 Lv.5: 코스트 3\n이 카드가 등장할 때, DP 13000 이상의 디지몬이 있다면, 서로의 트래시 합계 5장마다 지불하는 코스트 -2.\n《속공》 《블로커》\n【등장 시】 【진화 시】 DP 13000 이상의 디지몬 1마리를 소멸시킨다, 이 효과로 소멸하지 않았다면, 《리커버리 +1》.")))}
  "P-187"
  {"ko" (fn [{:card/keys [effect type] :as card}]
-         (cond-> card
+         (cond-> (assoc card :card/color
+                        [{:color/id    "color/P-187_index0"
+                          :color/index 0
+                          :color/color :purple}
+                         {:color/id    "color/P-187_index1"
+                          :color/index 1
+                          :color/color :yellow}])
            (not type) (assoc :card/type "천사형")
            (not effect) (assoc :card/effect
                                "【조그레스】 퍼플 Lv.5+옐로 Lv.5: 코스트 0 지정된 디지몬 2마리를 겹쳐 액티브로 진화시킨다\n【진화 시】 리커버리 +1그후 조그레스 진화하고 있었다면, 다른 디지몬/테이머 1마리 (명)를 새큐리티 위 또는 아래에 놓는 것으로, 상대의 시큐리티를 위에서부터 1장 파기한다.\n【진화 시】 【어택 시】 {턴 1회} 자신의 시큐리티를 위에서부터 1장 파기하는 것으로, 자신의 패/트래시에서 DP 6000 이하의 퍼플/옐로인 디지몬 카드 1장을 코스트를 지불하지 않고 등장시킬 수 있다.")))}
@@ -8960,10 +10734,23 @@
                         "\n\n《溢出<-4>》（若从区域或卡牌的下方,被送到除此以外的场所的场合,则内存值-4）")))}
  "P-194"
  {"zh-Hans" (fn [card]
-              (assoc card :card/level 4))}
+              (assoc card :card/level 4))
+  "ko" (fn [card]
+         (assoc card :card/type "신인형/TS"))}
  "P-195"
  {"en" (fn [card]
          (assoc card :card/type "TS"))}
+ "P-196"
+ {"ko" (fn [card]
+         (assoc card :card/type "바다짐승형/TS"))}
+ "P-197"
+ {"ko" (fn [card]
+         (assoc card :card/type "포유류형/TS"))}
+ "P-198"
+ {"ko" (fn [card]
+         (assoc card
+                :card/category :digimon
+                :card/type "소악마형/TS"))}
  "P-201"
  {"zh-Hans" (fn [card]
               (assoc card :card/level 3))}
@@ -8984,7 +10771,15 @@
          (cond-> card
            (not effect)
            (assoc :card/effect
-                  "【進化】特徴に「鬼人型」/「TS」を持つLv.5:コスト3\n≪連携≫\n【登場時】【進化時】自分の手札1枚を破棄することで、相手のデジモン/テイマー1体をレストさせる。その後、相手のターン終了まで、相手のデジモン/テイマー1体はアクティブにならない。\n【お互いのターン】［ターンに1回］自分の手札が破棄されたとき、自分のトラッシュから、特徴に「鬼人型」/「タイタン族」を持つLv.4以下のカード1枚をコストを支払わずに登場できる。\n〈ルール〉特徴:タイプ「鬼人型」を持つ。")))}
+                  "【進化】特徴に「鬼人型」/「TS」を持つLv.5:コスト3\n≪連携≫\n【登場時】【進化時】自分の手札1枚を破棄することで、相手のデジモン/テイマー1体をレストさせる。その後、相手のターン終了まで、相手のデジモン/テイマー1体はアクティブにならない。\n【お互いのターン】［ターンに1回］自分の手札が破棄されたとき、自分のトラッシュから、特徴に「鬼人型」/「タイタン族」を持つLv.4以下のカード1枚をコストを支払わずに登場できる。\n〈ルール〉特徴:タイプ「鬼人型」を持つ。")))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/P-209_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/P-209_index1"
+                  :color/index 1
+                  :color/color :green}]))}
  "P-213"
  {"zh-Hans" (fn [card]
               (assoc card
@@ -8993,6 +10788,39 @@
  "P-217"
  {"en" (fn [card]
          (assoc card :card/type "App Driver/Appmon"))}
+ "P-220"
+ {"ko" (fn [card]
+         (assoc card :card/type "합성형/DM/Ver.3/Ver.5"))}
+ "P-222"
+ {"ko" (fn [card]
+         (assoc card
+                :card/type "요정형/WG"
+                :card/color
+                [{:color/id    "color/P-222_index0"
+                  :color/index 0
+                  :color/color :green}
+                 {:color/id    "color/P-222_index1"
+                  :color/index 1
+                  :color/color :red}]))}
+ "P-223"
+ {"zh-Hans" (fn [card]
+              (assoc card :card/dp 11000))
+  "ko" (fn [card]
+         (assoc card :card/color
+                [{:color/id    "color/P-223_index0"
+                  :color/index 0
+                  :color/color :purple}
+                 {:color/id    "color/P-223_index1"
+                  :color/index 1
+                  :color/color :yellow}]))}
+ "P-224"
+ {"ko" (fn [card]
+         (assoc card :card/type "크로스 하트/트와일라잇"))}
+ "P-248"
+ {"en" (fn [card]
+         (assoc card
+                :card/effect
+                "[Digivolve] [DemiVeemon]: Cost 0\n[Start of Your Main Phase] By trashing 1 card with [Veedramon] in its text or the [Armor Form] or [Free] trait from your hand, ＜Draw 1＞ and gain 1 memory."))}
  "TOKEN"
  {"en" (fn [card]
          (-> card
@@ -9055,4 +10883,19 @@
                   (assoc-in [:card/image :image/id]
                             "image/zh-Hans/TOKEN_P0")
                   (assoc-in [:card/image :image/path]
-                            "/images/cards/zh-Hans/TOKEN.png")))}}
+                            "/images/cards/zh-Hans/TOKEN.png")))}
+ "토큰(EXK-06)"
+ {"ko" (fn [card]
+         (-> card
+             (dissoc :card/rarity)
+             (assoc :card/id "card/ko_TOKEN_P1"
+                    :card/number "TOKEN"
+                    :card/play-cost 14
+                    :card/color
+                    [{:color/id "color/TOKEN_index0"
+                      :color/index 0
+                      :color/color :white}])
+             (assoc-in [:card/image :image/id]
+                       "image/ko/TOKEN_P1")
+             (assoc-in [:card/image :image/path]
+                       "/images/cards/ko/TOKEN_P1.png")))}}

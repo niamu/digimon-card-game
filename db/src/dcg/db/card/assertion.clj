@@ -178,7 +178,13 @@
         fallback-tr-map {[:precondition "Once Per Turn"] [:precondition "ターン1回"]
                          [:precondition "每回合1次"] [:precondition "ターン1回"]
                          [:precondition "턴에 1회"] [:precondition "ターン1回"]
-                         [:precondition "턴 1회"] [:precondition "ターン1回"]}
+                         [:precondition "턴 1회"] [:precondition "ターン1回"]
+                         [:timing "App Fusion"] [:timing "アプ合体"]
+                         [:timing "应用合体"] [:timing "アプ合体"]
+                         [:timing "어플 합체"] [:timing "アプ合体"]
+                         [:precondition "Hand"] [:precondition "手札"]
+                         [:precondition "手牌"] [:precondition "手札"]
+                         [:precondition "패"] [:precondition "手札"]}
         tr-map
         (->> cards
              (sort-by (juxt (comp identity
@@ -519,12 +525,16 @@
                               "BT24" 5
                               "EX11" 5
                               "AD1" 5
+                              "BD01" 6
                               "BT25" 6
                               "ST23" 6
                               "ST24" 6
                               "EX12" 6
                               "BT26" 6
-                              "EX13" 6}
+                              "EX13" 6
+                              "ST25" 6
+                              "ST26" 6
+                              "BT27" 6}
         saved-block-icons (->> (io/resource "block-icons.edn")
                                io/reader
                                (PushbackReader.)
@@ -654,11 +664,12 @@
                          :errors {["card/en_ST12-13_P0" "Data"] "データ種",
                                   ["card/en_ST12-13_P1" "Data"] "データ種",
                                   ["card/en_ST12-13_P2" "Data"] "データ種"}}
-              "BT23-077" {:expected {"ja" "ウィルス種"
-                                     "en" "Virus"
-                                     "ko" "바이러스종"
-                                     "zh-Hans" "病毒种"},
-                          :errors {["card/en_BT23-077_P0" "Data"] "データ種"}}})
+              "BT23-077" {:expected {"ja" "データ種"
+                                     "en" "Data"
+                                     "ko" "데이터종"
+                                     "zh-Hans" "数据种"},
+                          :errors {["card/ja_BT23-077_P0" "ウィルス種"] "ウィルス種",
+                                   ["card/zh-Hans_BT23-077_P0" "病毒种"] "ウィルス種"}}})
           (format "Card attributes differ across languages:\n%s"
                   (field-translations :card/attribute cards)))
   (assert (empty? (field-translations :card/rarity cards))
@@ -754,12 +765,19 @@
   (assert (empty? (limitations cards))
           (format "Card limitations are not equal across languages:\n%s"
                   (limitations cards)))
-  (assert (empty? (single-language-cards cards))
+  (assert (empty? (->> (single-language-cards cards)
+                       (remove #(contains? #{"card/en_LM-067_P0"
+                                             "card/en_LM-066_P0"
+                                             "card/en_LM-063_P0"
+                                             "card/en_LM-068_P0"
+                                             "card/en_LM-065_P0"
+                                             "card/en_LM-064_P0"}
+                                           %))))
           (format "Single language cards exist which need manual review:\n%s"
                   (single-language-cards cards)))
   (assert (empty? (releases cards))
           (format "Malformed releases:\n%s"
-                  (releases cards)))
+                  (into [] (releases cards))))
   (assert (empty? (dual-cards cards))
           (format "DUAL Cards are not equal across languages:\n%s"
                   (dual-cards cards)))
